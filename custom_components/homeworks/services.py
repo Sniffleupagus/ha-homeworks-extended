@@ -107,6 +107,11 @@ def async_setup_services(hass: HomeAssistant) -> None:
         async_import_devices,
         schema=SERVICE_IMPORT_DEVICES_SCHEMA,
     )
+    hass.services.async_register(
+        DOMAIN,
+        "debug_status",
+        async_debug_status,
+    )
 
 
 async def async_send_command(service_call: ServiceCall) -> None:
@@ -243,3 +248,28 @@ async def async_import_devices(service_call: ServiceCall) -> None:
 
     hass.config_entries.async_update_entry(entry, options=options)
     _LOGGER.info("Imported devices: %s", added)
+
+
+async def async_debug_status(service_call: ServiceCall) -> None:
+    """Log debug info about the controller connection."""
+    hass = service_call.hass
+    entries = hass.config_entries.async_loaded_entries(DOMAIN)
+    for entry in entries:
+        controller = entry.runtime_data.controller
+        _LOGGER.warning(
+            "DEBUG homeworks: thread alive=%s, running=%s, socket=%s, daemon=%s",
+            controller.is_alive(),
+            controller._running,
+            controller._socket is not None,
+            controller.daemon,
+        )
+        if controller._socket:
+            import select as sel
+            readable, _, _ = sel.select([controller._socket], [], [], 0)
+            _LOGGER.warning("DEBUG homeworks: socket readable=%s", bool(readable))
+            if readable:
+                try:
+                    peek = controller._socket.recv(1024, 0x02)  # MSG_PEEK
+                    _LOGGER.warning("DEBUG homeworks: peek %d bytes: %s", len(peek), peek[:200])
+                except Exception as ex:
+                    _LOGGER.warning("DEBUG homeworks: peek error: %s", ex)
