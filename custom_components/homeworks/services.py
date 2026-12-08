@@ -110,6 +110,11 @@ def async_setup_services(hass: HomeAssistant) -> None:
     )
     hass.services.async_register(
         DOMAIN,
+        "update_connection",
+        async_update_connection,
+    )
+    hass.services.async_register(
+        DOMAIN,
         "debug_status",
         async_debug_status,
     )
@@ -250,6 +255,28 @@ async def async_import_devices(service_call: ServiceCall) -> None:
 
     hass.config_entries.async_update_entry(entry, options=options)
     _LOGGER.info("Imported devices: %s", added)
+
+
+async def async_update_connection(service_call: ServiceCall) -> None:
+    """Update connection settings (host/port) for the first homeworks entry."""
+    from homeassistant.const import CONF_HOST, CONF_PORT
+
+    hass = service_call.hass
+    entries = hass.config_entries.async_loaded_entries(DOMAIN)
+    if not entries:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_controller_id",
+            translation_placeholders={"controller_id": "none", "controller_ids": ""},
+        )
+    entry = entries[0]
+    options = dict(entry.options)
+    if "host" in service_call.data:
+        options[CONF_HOST] = service_call.data["host"]
+    if "port" in service_call.data:
+        options[CONF_PORT] = service_call.data["port"]
+    hass.config_entries.async_update_entry(entry, options=options)
+    _LOGGER.info("Updated connection: host=%s port=%s", options.get(CONF_HOST), options.get(CONF_PORT))
 
 
 async def async_debug_status(service_call: ServiceCall) -> None:
