@@ -34,7 +34,7 @@ async def async_setup_entry(
     controller_id = entry.options[CONF_CONTROLLER_ID]
     entities = []
     for keypad in entry.options.get(CONF_KEYPADS, []):
-        for button in keypad[CONF_BUTTONS]:
+        for button in keypad.get(CONF_BUTTONS, []):
             entity = HomeworksButton(
                 controller,
                 controller_id,
