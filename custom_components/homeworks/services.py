@@ -280,61 +280,60 @@ async def async_update_connection(service_call: ServiceCall) -> None:
 
 
 async def async_debug_status(service_call: ServiceCall) -> None:
-    """Log debug info, fix missing keypad buttons, and optionally request dimmer levels."""
-    from homeassistant.const import CONF_NAME
-
+    """Log debug info, fix missing keypad buttons, re-subscribe and test RDL."""
     hass = service_call.hass
     entries = hass.config_entries.async_loaded_entries(DOMAIN)
     for entry in entries:
-        options = dict(entry.options)
-        keypads = options.get(CONF_KEYPADS, [])
-        fixed = False
-        new_keypads = []
-        for kp in keypads:
-            if CONF_BUTTONS not in kp:
-                kp = dict(kp)
-                kp[CONF_BUTTONS] = []
-                fixed = True
-            new_keypads.append(kp)
-        if fixed:
-            options[CONF_KEYPADS] = new_keypads
-            hass.config_entries.async_update_entry(entry, options=options)
-            _LOGGER.warning("DEBUG homeworks: fixed %d keypads with missing buttons", len(new_keypads))
-        controller = entry.runtime_data.controller
-        _LOGGER.warning(
-            "DEBUG homeworks: thread alive=%s, running=%s, socket=%s, daemon=%s",
-            controller.is_alive(),
-            controller._running,
-            controller._socket is not None,
-            controller.daemon,
-        )
-        if controller._socket:
-            import select as sel
-            readable, _, _ = sel.select([controller._socket], [], [], 0)
-            _LOGGER.warning("DEBUG homeworks: socket readable=%s", bool(readable))
-            if readable:
-                try:
-                    peek = controller._socket.recv(1024, 0x02)
-                    _LOGGER.warning("DEBUG homeworks: peek %d bytes: %s", len(peek), peek[:200])
-                except Exception as ex:
-                    _LOGGER.warning("DEBUG homeworks: peek error: %s", ex)
-            # Send DLMON to re-subscribe and RDL for a test dimmer
-            _LOGGER.warning("DEBUG homeworks: re-sending DLMON and test RDL")
+        try:
+            options = dict(entry.options)
+            keypads = options.get(CONF_KEYPADS, [])
+            fixed = 0
+            new_keypads = []
+            for kp in keypads:
+                if CONF_BUTTONS not in kp:
+                    kp = dict(kp)
+                    kp[CONF_BUTTONS] = []
+                    fixed += 1
+                new_keypads.append(kp)
+            if fixed:
+                options[CONF_KEYPADS] = new_keypads
+                hass.config_entries.async_update_entry(entry, options=options)
+                _LOGGER.warning("DEBUG: fixed %d keypads missing buttons", fixed)
+
+            controller = entry.runtime_data.controller
+            has_sock = controller._socket is not None
+            _LOGGER.warning(
+                "DEBUG: alive=%s running=%s socket=%s",
+                controller.is_alive(), controller._running, has_sock,
+            )
+
+            if not has_sock:
+                _LOGGER.warning("DEBUG: no socket, cannot test")
+                continue
+
+            _LOGGER.warning("DEBUG: re-subscribing DLMON KLMON KBMON")
+            controller._send("PROMPTOFF")
             controller._send("DLMON")
             controller._send("KLMON")
             controller._send("KBMON")
-            # Request a known dimmer level
-            for dimmer in options.get(CONF_DIMMERS, [])[:3]:
-                addr = dimmer[CONF_ADDR]
-                _LOGGER.warning("DEBUG homeworks: requesting RDL for %s", addr)
-                controller._send(f"RDL, {addr}")
-            import time
-            time.sleep(2)
-            readable2, _, _ = sel.select([controller._socket], [], [], 0)
-            _LOGGER.warning("DEBUG homeworks: after RDL, socket readable=%s", bool(readable2))
-            if readable2:
+
+            dimmers = options.get(CONF_DIMMERS, [])[:3]
+            for d in dimmers:
+                _LOGGER.warning("DEBUG: RDL %s", d[CONF_ADDR])
+                controller._send(f"RDL, {d[CONF_ADDR]}")
+
+            await asyncio.sleep(3)
+
+            import select as sel
+            readable, _, _ = sel.select([controller._socket], [], [], 0)
+            _LOGGER.warning("DEBUG: after RDL readable=%s", bool(readable))
+            if readable:
                 try:
-                    peek2 = controller._socket.recv(1024, 0x02)
-                    _LOGGER.warning("DEBUG homeworks: after RDL peek %d bytes: %s", len(peek2), peek2[:300])
+                    peek = controller._socket.recv(2048, 0x02)
+                    _LOGGER.warning("DEBUG: peek %d bytes: %s", len(peek), peek[:400])
                 except Exception as ex:
-                    _LOGGER.warning("DEBUG homeworks: after RDL peek error: %s", ex)
+                    _LOGGER.warning("DEBUG: peek error: %s", ex)
+            else:
+                _LOGGER.warning("DEBUG: no data after 3s. Reader thread consuming? Or no response from processor.")
+        except Exception as ex:
+            _LOGGER.error("DEBUG: exception: %s", ex, exc_info=True)
