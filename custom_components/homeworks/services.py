@@ -12,6 +12,7 @@ from homeassistant.exceptions import ServiceValidationError
 
 from .const import (
     CONF_ADDR,
+    CONF_BUTTONS,
     CONF_COVERS,
     CONF_DIMMERS,
     CONF_FANS,
@@ -241,6 +242,7 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             keypads.append({
                 CONF_ADDR: kp["addr"],
                 CONF_NAME: kp["name"],
+                CONF_BUTTONS: [],
             })
             existing_addrs.add(kp["addr"])
             added["keypads"] += 1
@@ -251,10 +253,27 @@ async def async_import_devices(service_call: ServiceCall) -> None:
 
 
 async def async_debug_status(service_call: ServiceCall) -> None:
-    """Log debug info about the controller connection."""
+    """Log debug info and fix missing keypad buttons in config."""
+    from homeassistant.const import CONF_NAME
+
     hass = service_call.hass
     entries = hass.config_entries.async_loaded_entries(DOMAIN)
     for entry in entries:
+        # Fix keypads missing buttons key
+        options = dict(entry.options)
+        keypads = options.get(CONF_KEYPADS, [])
+        fixed = False
+        new_keypads = []
+        for kp in keypads:
+            if CONF_BUTTONS not in kp:
+                kp = dict(kp)
+                kp[CONF_BUTTONS] = []
+                fixed = True
+            new_keypads.append(kp)
+        if fixed:
+            options[CONF_KEYPADS] = new_keypads
+            hass.config_entries.async_update_entry(entry, options=options)
+            _LOGGER.warning("DEBUG homeworks: fixed %d keypads with missing buttons", len(new_keypads))
         controller = entry.runtime_data.controller
         _LOGGER.warning(
             "DEBUG homeworks: thread alive=%s, running=%s, socket=%s, daemon=%s",
