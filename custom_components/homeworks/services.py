@@ -280,13 +280,12 @@ async def async_update_connection(service_call: ServiceCall) -> None:
 
 
 async def async_debug_status(service_call: ServiceCall) -> None:
-    """Log debug info and fix missing keypad buttons in config."""
+    """Log debug info, fix missing keypad buttons, and optionally request dimmer levels."""
     from homeassistant.const import CONF_NAME
 
     hass = service_call.hass
     entries = hass.config_entries.async_loaded_entries(DOMAIN)
     for entry in entries:
-        # Fix keypads missing buttons key
         options = dict(entry.options)
         keypads = options.get(CONF_KEYPADS, [])
         fixed = False
@@ -315,7 +314,27 @@ async def async_debug_status(service_call: ServiceCall) -> None:
             _LOGGER.warning("DEBUG homeworks: socket readable=%s", bool(readable))
             if readable:
                 try:
-                    peek = controller._socket.recv(1024, 0x02)  # MSG_PEEK
+                    peek = controller._socket.recv(1024, 0x02)
                     _LOGGER.warning("DEBUG homeworks: peek %d bytes: %s", len(peek), peek[:200])
                 except Exception as ex:
                     _LOGGER.warning("DEBUG homeworks: peek error: %s", ex)
+            # Send DLMON to re-subscribe and RDL for a test dimmer
+            _LOGGER.warning("DEBUG homeworks: re-sending DLMON and test RDL")
+            controller._send("DLMON")
+            controller._send("KLMON")
+            controller._send("KBMON")
+            # Request a known dimmer level
+            for dimmer in options.get(CONF_DIMMERS, [])[:3]:
+                addr = dimmer[CONF_ADDR]
+                _LOGGER.warning("DEBUG homeworks: requesting RDL for %s", addr)
+                controller._send(f"RDL, {addr}")
+            import time
+            time.sleep(2)
+            readable2, _, _ = sel.select([controller._socket], [], [], 0)
+            _LOGGER.warning("DEBUG homeworks: after RDL, socket readable=%s", bool(readable2))
+            if readable2:
+                try:
+                    peek2 = controller._socket.recv(1024, 0x02)
+                    _LOGGER.warning("DEBUG homeworks: after RDL peek %d bytes: %s", len(peek2), peek2[:300])
+                except Exception as ex:
+                    _LOGGER.warning("DEBUG homeworks: after RDL peek error: %s", ex)
