@@ -168,6 +168,14 @@ async def async_send_command(service_call: ServiceCall) -> None:
             )
 
 
+def _ensure_brackets(addr: str) -> str:
+    """Ensure address has brackets, e.g. '01:04:01' -> '[01:04:01]'."""
+    addr = addr.strip()
+    if not addr.startswith("["):
+        addr = f"[{addr}]"
+    return addr
+
+
 async def async_import_devices(service_call: ServiceCall) -> None:
     """Import devices in bulk into the first homeworks config entry."""
     from homeassistant.const import CONF_NAME
@@ -196,60 +204,65 @@ async def async_import_devices(service_call: ServiceCall) -> None:
 
     dimmers = list(options.get(CONF_DIMMERS, []))
     for light in service_call.data.get("lights", []):
-        if light["addr"] not in existing_addrs:
+        addr = _ensure_brackets(light["addr"])
+        if addr not in existing_addrs:
             dimmers.append({
-                CONF_ADDR: light["addr"],
+                CONF_ADDR: addr,
                 CONF_NAME: light["name"],
                 CONF_RATE: light.get("rate", 1.0),
             })
-            existing_addrs.add(light["addr"])
+            existing_addrs.add(addr)
             added["lights"] += 1
     options[CONF_DIMMERS] = dimmers
 
     covers = list(options.get(CONF_COVERS, []))
     for cover in service_call.data.get("covers", []):
-        if cover["addr"] not in existing_addrs:
+        addr = _ensure_brackets(cover["addr"])
+        if addr not in existing_addrs:
             covers.append({
-                CONF_ADDR: cover["addr"],
+                CONF_ADDR: addr,
                 CONF_NAME: cover["name"],
             })
-            existing_addrs.add(cover["addr"])
+            existing_addrs.add(addr)
             added["covers"] += 1
     options[CONF_COVERS] = covers
 
     fans = list(options.get(CONF_FANS, []))
     for fan in service_call.data.get("fans", []):
-        if fan["addr"] not in existing_addrs:
+        addr = _ensure_brackets(fan["addr"])
+        if addr not in existing_addrs:
             fans.append({
                 CONF_ADDR: fan["addr"],
                 CONF_NAME: fan["name"],
                 CONF_RATE: fan.get("rate", 1.0),
             })
-            existing_addrs.add(fan["addr"])
+            existing_addrs.add(addr)
             added["fans"] += 1
     options[CONF_FANS] = fans
 
     switches = list(options.get(CONF_SWITCHES, []))
     for switch in service_call.data.get("switches", []):
-        if switch["addr"] not in existing_addrs:
+        addr = _ensure_brackets(switch["addr"])
+        if addr not in existing_addrs:
             switches.append({
-                CONF_ADDR: switch["addr"],
+                CONF_ADDR: addr,
                 CONF_NAME: switch["name"],
                 CONF_NUMBER: switch.get("number", 1),
             })
-            existing_addrs.add(switch["addr"])
+            existing_addrs.add(addr)
             added["switches"] += 1
     options[CONF_SWITCHES] = switches
 
     keypads = list(options.get(CONF_KEYPADS, []))
     for kp in service_call.data.get("keypads", []):
-        if kp["addr"] not in existing_addrs:
+        addr = _ensure_brackets(kp["addr"])
+        if addr not in existing_addrs:
             keypads.append({
-                CONF_ADDR: kp["addr"],
+                CONF_ADDR: addr,
                 CONF_NAME: kp["name"],
                 CONF_BUTTONS: [],
             })
-            existing_addrs.add(kp["addr"])
+            existing_addrs.add(addr)
             added["keypads"] += 1
     options[CONF_KEYPADS] = keypads
 
@@ -286,19 +299,41 @@ async def async_debug_status(service_call: ServiceCall) -> None:
     for entry in entries:
         try:
             options = dict(entry.options)
+            changed = False
+
+            # Fix addresses missing brackets
+            addr_fixed = 0
+            for key in (CONF_DIMMERS, CONF_COVERS, CONF_FANS, CONF_SWITCHES, CONF_KEYPADS):
+                items = options.get(key, [])
+                new_items = []
+                for item in items:
+                    item = dict(item)
+                    if CONF_ADDR in item and not item[CONF_ADDR].startswith("["):
+                        item[CONF_ADDR] = f"[{item[CONF_ADDR]}]"
+                        addr_fixed += 1
+                    new_items.append(item)
+                options[key] = new_items
+            if addr_fixed:
+                changed = True
+                _LOGGER.warning("DEBUG: fixed %d addresses missing brackets", addr_fixed)
+
+            # Fix keypads missing buttons
             keypads = options.get(CONF_KEYPADS, [])
-            fixed = 0
+            btn_fixed = 0
             new_keypads = []
             for kp in keypads:
+                kp = dict(kp)
                 if CONF_BUTTONS not in kp:
-                    kp = dict(kp)
                     kp[CONF_BUTTONS] = []
-                    fixed += 1
+                    btn_fixed += 1
                 new_keypads.append(kp)
-            if fixed:
+            if btn_fixed:
                 options[CONF_KEYPADS] = new_keypads
+                changed = True
+                _LOGGER.warning("DEBUG: fixed %d keypads missing buttons", btn_fixed)
+
+            if changed:
                 hass.config_entries.async_update_entry(entry, options=options)
-                _LOGGER.warning("DEBUG: fixed %d keypads missing buttons", fixed)
 
             controller = entry.runtime_data.controller
             has_sock = controller._socket is not None
