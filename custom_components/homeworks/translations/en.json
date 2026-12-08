@@ -227,6 +227,32 @@
         }
       },
       "name": "Send command"
+    },
+    "import_devices": {
+      "description": "Bulk import devices into the Homeworks integration",
+      "fields": {
+        "lights": {
+          "description": "List of lights with name, addr, and optional rate",
+          "name": "Lights"
+        },
+        "covers": {
+          "description": "List of covers with name and addr",
+          "name": "Covers"
+        },
+        "fans": {
+          "description": "List of fans with name, addr, and optional rate",
+          "name": "Fans"
+        },
+        "switches": {
+          "description": "List of switches with name, addr, and optional number",
+          "name": "Switches"
+        },
+        "keypads": {
+          "description": "List of keypads with name and addr",
+          "name": "Keypads"
+        }
+      },
+      "name": "Import devices"
     }
   }
 }

@@ -10,7 +10,17 @@ import probatio
 from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import ServiceValidationError
 
-from .const import DOMAIN
+from .const import (
+    CONF_ADDR,
+    CONF_COVERS,
+    CONF_DIMMERS,
+    CONF_FANS,
+    CONF_KEYPADS,
+    CONF_NUMBER,
+    CONF_RATE,
+    CONF_SWITCHES,
+    DOMAIN,
+)
 
 if TYPE_CHECKING:
     from . import HomeworksConfigEntry, HomeworksData
@@ -22,6 +32,7 @@ class HomeworksService(StrEnum):
     """Store keys for Lutron Homeworks services."""
 
     SEND_COMMAND = "send_command"
+    IMPORT_DEVICES = "import_devices"
 
 
 class HomeworksServiceArgument(StrEnum):
@@ -41,6 +52,45 @@ SERVICE_SEND_COMMAND_SCHEMA = probatio.Schema(
 )
 
 
+SERVICE_IMPORT_DEVICES_SCHEMA = probatio.Schema(
+    {
+        probatio.Required("lights"): [
+            {
+                probatio.Required("name"): str,
+                probatio.Required("addr"): str,
+                probatio.Optional("rate", default=1.0): probatio.Coerce(float),
+            }
+        ],
+        probatio.Optional("covers", default=list): [
+            {
+                probatio.Required("name"): str,
+                probatio.Required("addr"): str,
+            }
+        ],
+        probatio.Optional("fans", default=list): [
+            {
+                probatio.Required("name"): str,
+                probatio.Required("addr"): str,
+                probatio.Optional("rate", default=1.0): probatio.Coerce(float),
+            }
+        ],
+        probatio.Optional("switches", default=list): [
+            {
+                probatio.Required("name"): str,
+                probatio.Required("addr"): str,
+                probatio.Optional("number", default=1): int,
+            }
+        ],
+        probatio.Optional("keypads", default=list): [
+            {
+                probatio.Required("name"): str,
+                probatio.Required("addr"): str,
+            }
+        ],
+    }
+)
+
+
 @callback
 def async_setup_services(hass: HomeAssistant) -> None:
     """Set up services for Lutron Homeworks Series 4 and 8 integration."""
@@ -50,6 +100,12 @@ def async_setup_services(hass: HomeAssistant) -> None:
         HomeworksService.SEND_COMMAND,
         async_send_command,
         schema=SERVICE_SEND_COMMAND_SCHEMA,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        HomeworksService.IMPORT_DEVICES,
+        async_import_devices,
+        schema=SERVICE_IMPORT_DEVICES_SCHEMA,
     )
 
 
@@ -99,3 +155,91 @@ async def async_send_command(service_call: ServiceCall) -> None:
                 homeworks_data.controller._send,  # noqa: SLF001
                 command,
             )
+
+
+async def async_import_devices(service_call: ServiceCall) -> None:
+    """Import devices in bulk into the first homeworks config entry."""
+    from homeassistant.const import CONF_NAME
+
+    hass = service_call.hass
+    entries = hass.config_entries.async_loaded_entries(DOMAIN)
+    if not entries:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_controller_id",
+            translation_placeholders={
+                "controller_id": "none",
+                "controller_ids": "",
+            },
+        )
+
+    entry = entries[0]
+    options = dict(entry.options)
+
+    existing_addrs = set()
+    for key in (CONF_DIMMERS, CONF_COVERS, CONF_FANS, CONF_SWITCHES, CONF_KEYPADS):
+        for dev in options.get(key, []):
+            existing_addrs.add(dev[CONF_ADDR])
+
+    added = {"lights": 0, "covers": 0, "fans": 0, "switches": 0, "keypads": 0}
+
+    dimmers = list(options.get(CONF_DIMMERS, []))
+    for light in service_call.data.get("lights", []):
+        if light["addr"] not in existing_addrs:
+            dimmers.append({
+                CONF_ADDR: light["addr"],
+                CONF_NAME: light["name"],
+                CONF_RATE: light.get("rate", 1.0),
+            })
+            existing_addrs.add(light["addr"])
+            added["lights"] += 1
+    options[CONF_DIMMERS] = dimmers
+
+    covers = list(options.get(CONF_COVERS, []))
+    for cover in service_call.data.get("covers", []):
+        if cover["addr"] not in existing_addrs:
+            covers.append({
+                CONF_ADDR: cover["addr"],
+                CONF_NAME: cover["name"],
+            })
+            existing_addrs.add(cover["addr"])
+            added["covers"] += 1
+    options[CONF_COVERS] = covers
+
+    fans = list(options.get(CONF_FANS, []))
+    for fan in service_call.data.get("fans", []):
+        if fan["addr"] not in existing_addrs:
+            fans.append({
+                CONF_ADDR: fan["addr"],
+                CONF_NAME: fan["name"],
+                CONF_RATE: fan.get("rate", 1.0),
+            })
+            existing_addrs.add(fan["addr"])
+            added["fans"] += 1
+    options[CONF_FANS] = fans
+
+    switches = list(options.get(CONF_SWITCHES, []))
+    for switch in service_call.data.get("switches", []):
+        if switch["addr"] not in existing_addrs:
+            switches.append({
+                CONF_ADDR: switch["addr"],
+                CONF_NAME: switch["name"],
+                CONF_NUMBER: switch.get("number", 1),
+            })
+            existing_addrs.add(switch["addr"])
+            added["switches"] += 1
+    options[CONF_SWITCHES] = switches
+
+    keypads = list(options.get(CONF_KEYPADS, []))
+    for kp in service_call.data.get("keypads", []):
+        if kp["addr"] not in existing_addrs:
+            keypads.append({
+                CONF_ADDR: kp["addr"],
+                CONF_NAME: kp["name"],
+            })
+            existing_addrs.add(kp["addr"])
+            added["keypads"] += 1
+    options[CONF_KEYPADS] = keypads
+
+    hass.config_entries.async_update_entry(entry, options=options)
+    _LOGGER.info("Imported devices: %s", added)
