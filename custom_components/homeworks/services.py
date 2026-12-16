@@ -86,6 +86,14 @@ SERVICE_IMPORT_DEVICES_SCHEMA = probatio.Schema(
             {
                 probatio.Required("name"): str,
                 probatio.Required("addr"): str,
+                probatio.Optional("buttons", default=list): [
+                    {
+                        probatio.Required("name"): str,
+                        probatio.Required("number"): int,
+                        probatio.Optional("led", default=True): bool,
+                        probatio.Optional("release_delay", default=0): probatio.Coerce(float),
+                    }
+                ],
             }
         ],
     }
@@ -232,7 +240,7 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         addr = _ensure_brackets(fan["addr"])
         if addr not in existing_addrs:
             fans.append({
-                CONF_ADDR: fan["addr"],
+                CONF_ADDR: addr,
                 CONF_NAME: fan["name"],
                 CONF_RATE: fan.get("rate", 1.0),
             })
@@ -253,14 +261,24 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             added["switches"] += 1
     options[CONF_SWITCHES] = switches
 
+    from .const import CONF_LED, CONF_RELEASE_DELAY
+
     keypads = list(options.get(CONF_KEYPADS, []))
     for kp in service_call.data.get("keypads", []):
         addr = _ensure_brackets(kp["addr"])
         if addr not in existing_addrs:
+            buttons = []
+            for btn in kp.get("buttons", []):
+                buttons.append({
+                    CONF_NAME: btn["name"],
+                    CONF_NUMBER: btn["number"],
+                    CONF_LED: btn.get("led", True),
+                    CONF_RELEASE_DELAY: btn.get("release_delay", 0),
+                })
             keypads.append({
                 CONF_ADDR: addr,
                 CONF_NAME: kp["name"],
-                CONF_BUTTONS: [],
+                CONF_BUTTONS: buttons,
             })
             existing_addrs.add(addr)
             added["keypads"] += 1

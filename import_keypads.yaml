@@ -1,0 +1,565 @@
+# Keypads and buttons extracted from Lutron Homeworks database
+# HomworksRes-01aug2022.mdb
+#
+# To import: Developer Tools > Services > homeworks.import_devices
+# Paste this YAML, then call the service.
+#
+# Review and edit names before importing - these come from the
+# Lutron config DB engravings and may need cleanup.
+
+lights: []
+keypads:
+  # STWD-4S in Office (Control Station 1)
+  - name: "Office Keypad"
+    addr: "[01:06:16]"
+    buttons:
+      - name: "All On"
+        number: 1
+        led: true
+      - name: "Daisy"
+        number: 2
+        led: true
+      - name: "Movie"
+        number: 3
+        led: true
+      - name: "Bed"
+        number: 4
+        led: true
+      - name: "All Off"
+        number: 6
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-4S in Office Toilet (Control Station 1)
+  - name: "Office Toilet Keypad 1"
+    addr: "[01:06:15]"
+    buttons:
+      - name: "All On 90"
+        number: 1
+        led: true
+      - name: "All On 50"
+        number: 2
+        led: true
+      - name: "Toilette"
+        number: 3
+        led: true
+      - name: "Sconces"
+        number: 4
+        led: true
+      - name: "All Off"
+        number: 6
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-3B in Master Toilet (Control Station 1)
+  - name: "Master Toilet Keypad 1"
+    addr: "[01:06:03]"
+    buttons:
+      - name: "Button 2"
+        number: 2
+        led: true
+      - name: "Button 4"
+        number: 4
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
+  # STWD-1B in Master Toilet (Control Station 1)
+  - name: "Master Toilet Keypad 2"
+    addr: "[01:06:04]"
+    buttons:
+      - name: "Button 4"
+        number: 4
+        led: true
+  # STWD-4S in Master Shower (Control Station 1)
+  - name: "Master Shower Keypad 1"
+    addr: "[01:06:01]"
+    buttons:
+      - name: "All 50/90"
+        number: 1
+        led: true
+      - name: "Entry"
+        number: 2
+        led: true
+      - name: "Fan Light"
+        number: 3
+        led: true
+      - name: "Shower"
+        number: 4
+        led: true
+      - name: "All Off"
+        number: 6
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-3B in Master Shower (Control Station 1)
+  - name: "Master Shower Keypad 2"
+    addr: "[01:06:02]"
+    buttons:
+      - name: "High"
+        number: 2
+        led: true
+      - name: "Off 5 min"
+        number: 4
+        led: true
+      - name: "Off 30 min"
+        number: 6
+        led: true
+  # STWD-5BRL in Master Bedroom (In Main Room)
+  - name: "Master Bedroom In Main Room"
+    addr: "[01:06:12]"
+    buttons:
+      - name: "Bedroom"
+        number: 1
+        led: true
+      - name: "Sunroom"
+        number: 2
+        led: true
+      - name: "Balcony"
+        number: 3
+        led: true
+      - name: "Backyard"
+        number: 4
+        led: true
+      - name: "Off"
+        number: 5
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-4S in Master Bath (Control Station 1)
+  - name: "Master Bath Keypad"
+    addr: "[01:06:05]"
+    buttons:
+      - name: "All"
+        number: 1
+        led: true
+      - name: "Sconces"
+        number: 2
+        led: true
+      - name: "Over sink"
+        number: 3
+        led: true
+      - name: "Ceiling"
+        number: 4
+        led: true
+      - name: "All Off"
+        number: 6
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-6BRL in Sun Room (Control Station 2)
+  - name: "Sun Room Keypad 1"
+    addr: "[01:06:19]"
+    buttons:
+      - name: "Sunroom"
+        number: 1
+        led: true
+      - name: "Balcony"
+        number: 2
+        led: true
+      - name: "Media"
+        number: 3
+        led: true
+      - name: "Kitchen"
+        number: 4
+        led: true
+      - name: "Guest"
+        number: 5
+        led: true
+      - name: "Sun Off"
+        number: 6
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-6BRL in Foyer (Whole House)
+  - name: "Foyer Whole House"
+    addr: "[01:06:13]"
+    buttons:
+      - name: "All House"
+        number: 1
+        led: true
+      - name: "Fans Off"
+        number: 2
+        led: true
+      - name: "Button 3"
+        number: 3
+        led: true
+      - name: "Button 4"
+        number: 4
+        led: true
+      - name: "Button 5"
+        number: 5
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-4B in Master Bedroom (By Entry)
+  - name: "Master Bedroom By Entry"
+    addr: "[01:06:10]"
+    buttons:
+      - name: "On"
+        number: 1
+        led: true
+      - name: "Path"
+        number: 3
+        led: true
+      - name: "Lockdown"
+        number: 5
+        led: true
+      - name: "Off"
+        number: 7
+        led: true
+  # STWD-3B in Sun Room (Control Station 2)
+  - name: "Sun Room Keypad 2"
+    addr: "[01:06:06]"
+    buttons:
+      - name: "High"
+        number: 2
+        led: true
+      - name: "Medium"
+        number: 4
+        led: true
+      - name: "Low"
+        number: 6
+        led: true
+  # STWD-6BRL in Sun Room (By Skylights)
+  - name: "Sun Room By Skylights"
+    addr: "[01:06:09]"
+    buttons:
+      - name: "Lights"
+        number: 1
+        led: true
+      - name: "Balcony"
+        number: 2
+        led: true
+      - name: "Media"
+        number: 3
+        led: true
+      - name: "Office"
+        number: 4
+        led: true
+      - name: "Vacation"
+        number: 5
+        led: true
+      - name: "G'night"
+        number: 6
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # Phantom in Phantom Control (media room lights)
+  - name: "Phantom Control media room lights"
+    addr: "[01:06:20]"
+    buttons:
+      - name: "Shade open"
+        number: 1
+        led: true
+      - name: "shade 25%"
+        number: 2
+        led: true
+      - name: "shade 50%"
+        number: 3
+        led: true
+      - name: "Shade 75%"
+        number: 4
+        led: true
+      - name: "shade close"
+        number: 5
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
+      - name: "Button 7"
+        number: 7
+        led: true
+      - name: "Button 8"
+        number: 8
+        led: true
+      - name: "All on"
+        number: 9
+        led: true
+      - name: "play"
+        number: 10
+        led: true
+      - name: "tv"
+        number: 11
+        led: true
+      - name: "movie"
+        number: 12
+        led: true
+      - name: "Button 13"
+        number: 13
+        led: true
+      - name: "welcome ho"
+        number: 14
+        led: true
+      - name: "Party"
+        number: 15
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # STWD-5BRL in Breeze Way (Btm of Stairs)
+  - name: "Breeze Way Btm of Stairs"
+    addr: "[01:06:18]"
+    buttons:
+      - name: "All On"
+        number: 1
+        led: true
+      - name: "Stairs"
+        number: 2
+        led: true
+      - name: "Path 1"
+        number: 3
+        led: true
+      - name: "Path 2"
+        number: 4
+        led: true
+      - name: "Media Off"
+        number: 5
+        led: true
+      - name: "Button 20"
+        number: 20
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # Phantom in Phantom Control (skylights)
+  - name: "Phantom Control skylights"
+    addr: "[01:06:21]"
+    buttons:
+      - name: "media m1 o"
+        number: 1
+        led: true
+      - name: "mdia m1 c"
+        number: 2
+        led: true
+      - name: "media m2 o"
+        number: 3
+        led: true
+      - name: "media m2 c"
+        number: 4
+        led: true
+      - name: "media m3 o"
+        number: 5
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
+      - name: "Button 7"
+        number: 7
+        led: true
+      - name: "Button 8"
+        number: 8
+        led: true
+      - name: "media m3 c"
+        number: 9
+        led: true
+      - name: "sun b m1 o"
+        number: 10
+        led: true
+      - name: "sun b m1 c"
+        number: 11
+        led: true
+      - name: "sun b m2 o"
+        number: 12
+        led: true
+  # Phantom in Phantom Control (skylights 2)
+  - name: "Phantom Control skylights 2"
+    addr: "[01:06:22]"
+    buttons:
+      - name: "sun t m1 o"
+        number: 1
+        led: true
+      - name: "sun t m1 c"
+        number: 2
+        led: true
+      - name: "sun t m2 o"
+        number: 3
+        led: true
+      - name: "sun t m2 c"
+        number: 4
+        led: true
+      - name: "sun t m3 o"
+        number: 5
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
+      - name: "Button 7"
+        number: 7
+        led: true
+      - name: "Button 8"
+        number: 8
+        led: true
+      - name: "sun t m3 o"
+        number: 9
+        led: true
+      - name: "MB M1 O"
+        number: 10
+        led: true
+      - name: "MB M1 C"
+        number: 11
+        led: true
+      - name: "MB M2 O"
+        number: 12
+        led: true
+      - name: "MB M2 C"
+        number: 13
+        led: true
+      - name: "MB M3 O"
+        number: 14
+        led: true
+      - name: "MB M3 C"
+        number: 15
+        led: true
+  # Phantom in Phantom Control (skylight stop)
+  - name: "Phantom Control skylight stop"
+    addr: "[01:06:23]"
+    buttons:
+      - name: "media m1 st"
+        number: 1
+        led: true
+      - name: "media m2 st"
+        number: 2
+        led: true
+      - name: "media m3 st"
+        number: 3
+        led: true
+      - name: "sun m1 stop"
+        number: 4
+        led: true
+      - name: "sun m2 stop"
+        number: 5
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
+      - name: "Button 7"
+        number: 7
+        led: true
+      - name: "Button 8"
+        number: 8
+        led: true
+      - name: "sun m3 stop"
+        number: 9
+        led: true
+      - name: "su t m1 stop"
+        number: 10
+        led: true
+      - name: "su t m2 stop"
+        number: 11
+        led: true
+      - name: "su t m3 stop"
+        number: 12
+        led: true
+  # Phantom in Phantom Control (Control Station 5)
+  - name: "Phantom Control Keypad"
+    addr: "[01:06:24]"
+    buttons:
+      - name: "Watch tv"
+        number: 1
+        led: true
+      - name: "read"
+        number: 2
+        led: true
+      - name: "romantic"
+        number: 3
+        led: true
+      - name: "lounging"
+        number: 4
+        led: true
+      - name: "good night"
+        number: 5
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
+      - name: "Button 7"
+        number: 7
+        led: true
+      - name: "Button 8"
+        number: 8
+        led: true
+      - name: "Button 9"
+        number: 9
+        led: true
+      - name: "Button 10"
+        number: 10
+        led: true
+      - name: "Button 11"
+        number: 11
+        led: true
+      - name: "Button 12"
+        number: 12
+        led: true
+      - name: "Button 13"
+        number: 13
+        led: true
+      - name: "All on"
+        number: 14
+        led: true
+      - name: "Nook"
+        number: 15
+        led: true
+      - name: "Raise"
+        number: 23
+        led: true
+      - name: "Lower"
+        number: 24
+        led: true
+  # HWD-SV-5B in Media Room 1 (Shade Control)
+  - name: "Media Room 1 Shade Control"
+    addr: "[01:06:11]"
+  # STWD-3B in Office Toilet (Control Station 2)
+  - name: "Office Toilet Keypad 2"
+    addr: "[01:06:17]"
+    buttons:
+      - name: "Button 2"
+        number: 2
+        led: true
+      - name: "Button 4"
+        number: 4
+        led: true
+      - name: "Button 6"
+        number: 6
+        led: true
