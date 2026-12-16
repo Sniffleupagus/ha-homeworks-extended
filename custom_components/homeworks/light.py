@@ -13,7 +13,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import HomeworksConfigEntry
-from .const import CONF_ADDR, CONF_CONTROLLER_ID, CONF_DIMMERS, CONF_RATE, DOMAIN
+from .const import CONF_ADDR, CONF_AREA, CONF_CONTROLLER_ID, CONF_DIMMERS, CONF_RATE, DOMAIN
 from .entity import HomeworksEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -35,6 +35,7 @@ async def async_setup_entry(
             dimmer[CONF_ADDR],
             dimmer[CONF_NAME],
             dimmer[CONF_RATE],
+            dimmer.get(CONF_AREA),
         )
         entities.append(entity)
     async_add_entities(entities, True)
@@ -53,11 +54,14 @@ class HomeworksLight(HomeworksEntity, LightEntity):
         addr: str,
         name: str,
         rate: float,
+        area: str | None = None,
     ) -> None:
         """Create device with Addr, name, and rate."""
         super().__init__(controller, controller_id, addr, 0, None)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{controller_id}.{addr}")}, name=name
+            identifiers={(DOMAIN, f"{controller_id}.{addr}")},
+            name=name,
+            suggested_area=area,
         )
         self._rate = rate
         self._level = 0

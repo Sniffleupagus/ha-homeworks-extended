@@ -15,6 +15,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import HomeworksConfigEntry, HomeworksKeypad
 from .const import (
     CONF_ADDR,
+    CONF_AREA,
     CONF_BUTTONS,
     CONF_CONTROLLER_ID,
     CONF_KEYPADS,
@@ -49,6 +50,7 @@ async def async_setup_entry(
                 keypad[CONF_NAME],
                 button[CONF_NAME],
                 button[CONF_NUMBER],
+                keypad.get(CONF_AREA),
             )
             entities.append(entity)
     async_add_entities(entities, True)
@@ -58,6 +60,7 @@ class HomeworksBinarySensor(HomeworksEntity, BinarySensorEntity):
     """Homeworks Binary Sensor."""
 
     _attr_has_entity_name = True
+    _attr_icon = "mdi:led-on"
 
     def __init__(
         self,
@@ -68,11 +71,14 @@ class HomeworksBinarySensor(HomeworksEntity, BinarySensorEntity):
         keypad_name: str,
         button_name: str,
         led_number: int,
+        area: str | None = None,
     ) -> None:
         """Create device with Addr, name, and rate."""
         super().__init__(controller, controller_id, addr, led_number, button_name)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{controller_id}.{addr}")}, name=keypad_name
+            identifiers={(DOMAIN, f"{controller_id}.{addr}")},
+            name=keypad_name,
+            suggested_area=area,
         )
         self._keypad = keypad
 

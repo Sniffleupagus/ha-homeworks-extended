@@ -6,6 +6,8 @@ from typing import Any
 
 from pyhomeworks import exceptions as hw_exceptions
 from pyhomeworks.pyhomeworks import (
+    HW_BUTTON_DOUBLE_TAP,
+    HW_BUTTON_HOLD,
     HW_BUTTON_PRESSED,
     HW_BUTTON_RELEASED,
     HW_LOGIN_INCORRECT,
@@ -47,6 +49,8 @@ PLATFORMS: list[Platform] = [
 
 EVENT_BUTTON_PRESS = "homeworks_button_press"
 EVENT_BUTTON_RELEASE = "homeworks_button_release"
+EVENT_BUTTON_HOLD = "homeworks_button_hold"
+EVENT_BUTTON_DOUBLE_TAP = "homeworks_button_double_tap"
 
 KEYPAD_LEDSTATE_POLL_COOLDOWN = 1.0
 
@@ -170,11 +174,14 @@ class HomeworksKeypad:
     def _update_callback(self, msg_type: str, values: list[Any]) -> None:
         """Fire events if button is pressed or released."""
 
-        if msg_type == HW_BUTTON_PRESSED:
-            event = EVENT_BUTTON_PRESS
-        elif msg_type == HW_BUTTON_RELEASED:
-            event = EVENT_BUTTON_RELEASE
-        else:
+        event_map = {
+            HW_BUTTON_PRESSED: EVENT_BUTTON_PRESS,
+            HW_BUTTON_RELEASED: EVENT_BUTTON_RELEASE,
+            HW_BUTTON_HOLD: EVENT_BUTTON_HOLD,
+            HW_BUTTON_DOUBLE_TAP: EVENT_BUTTON_DOUBLE_TAP,
+        }
+        event = event_map.get(msg_type)
+        if event is None:
             return
         data = {CONF_ID: self._id, CONF_NAME: self._name, "button": values[1]}
         self._hass.bus.async_fire(event, data)

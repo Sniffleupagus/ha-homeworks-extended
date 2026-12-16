@@ -18,7 +18,7 @@ from homeassistant.util.percentage import (
 )
 
 from . import HomeworksConfigEntry
-from .const import CONF_ADDR, CONF_CONTROLLER_ID, CONF_FANS, CONF_RATE, DOMAIN
+from .const import CONF_ADDR, CONF_AREA, CONF_CONTROLLER_ID, CONF_FANS, CONF_RATE, DOMAIN
 from .entity import HomeworksEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -43,6 +43,7 @@ async def async_setup_entry(
             fan_cfg[CONF_ADDR],
             fan_cfg[CONF_NAME],
             fan_cfg.get(CONF_RATE, 0),
+            fan_cfg.get(CONF_AREA),
         )
         entities.append(entity)
     async_add_entities(entities, True)
@@ -51,6 +52,7 @@ async def async_setup_entry(
 class HomeworksFan(HomeworksEntity, FanEntity):
     """Homeworks ceiling fan controlled via a dimmer module."""
 
+    _attr_icon = "mdi:fan"
     _attr_supported_features = (
         FanEntityFeature.SET_SPEED
         | FanEntityFeature.TURN_ON
@@ -65,11 +67,14 @@ class HomeworksFan(HomeworksEntity, FanEntity):
         addr: str,
         name: str,
         rate: float,
+        area: str | None = None,
     ) -> None:
         """Create device with Addr, name, and rate."""
         super().__init__(controller, controller_id, addr, 0, None)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{controller_id}.{addr}")}, name=name
+            identifiers={(DOMAIN, f"{controller_id}.{addr}")},
+            name=name,
+            suggested_area=area,
         )
         self._rate = rate
         self._level = 0

@@ -225,6 +225,8 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         counts[label] += 1
         return existing
 
+    from .const import CONF_AREA, CONF_LED, CONF_RELEASE_DELAY
+
     dimmers = list(options.get(CONF_DIMMERS, []))
     for light in service_call.data.get("lights", []):
         addr = _ensure_brackets(light["addr"])
@@ -233,9 +235,10 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             CONF_NAME: light["name"],
             CONF_RATE: light.get("rate", 1.0),
         }
-        _upsert(dimmers, entry_data, "lights")
         if "area" in light:
+            entry_data[CONF_AREA] = light["area"]
             area_assignments[addr] = light["area"]
+        _upsert(dimmers, entry_data, "lights")
     options[CONF_DIMMERS] = dimmers
 
     covers = list(options.get(CONF_COVERS, []))
@@ -245,9 +248,10 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             CONF_ADDR: addr,
             CONF_NAME: cover["name"],
         }
-        _upsert(covers, entry_data, "covers")
         if "area" in cover:
+            entry_data[CONF_AREA] = cover["area"]
             area_assignments[addr] = cover["area"]
+        _upsert(covers, entry_data, "covers")
     options[CONF_COVERS] = covers
 
     fans = list(options.get(CONF_FANS, []))
@@ -258,9 +262,10 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             CONF_NAME: fan["name"],
             CONF_RATE: fan.get("rate", 1.0),
         }
-        _upsert(fans, entry_data, "fans")
         if "area" in fan:
+            entry_data[CONF_AREA] = fan["area"]
             area_assignments[addr] = fan["area"]
+        _upsert(fans, entry_data, "fans")
     options[CONF_FANS] = fans
 
     switches = list(options.get(CONF_SWITCHES, []))
@@ -271,12 +276,11 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             CONF_NAME: switch["name"],
             CONF_NUMBER: switch.get("number", 1),
         }
-        _upsert(switches, entry_data, "switches")
         if "area" in switch:
+            entry_data[CONF_AREA] = switch["area"]
             area_assignments[addr] = switch["area"]
+        _upsert(switches, entry_data, "switches")
     options[CONF_SWITCHES] = switches
-
-    from .const import CONF_LED, CONF_RELEASE_DELAY
 
     keypads = list(options.get(CONF_KEYPADS, []))
     for kp in service_call.data.get("keypads", []):
@@ -294,16 +298,23 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             CONF_NAME: kp["name"],
             CONF_BUTTONS: buttons,
         }
-        _upsert(keypads, entry_data, "keypads")
         if "area" in kp:
+            entry_data[CONF_AREA] = kp["area"]
             area_assignments[addr] = kp["area"]
+        _upsert(keypads, entry_data, "keypads")
     options[CONF_KEYPADS] = keypads
 
     hass.config_entries.async_update_entry(entry, options=options)
     _LOGGER.info("Imported devices: %s", counts)
 
     if area_assignments:
-        await _assign_areas(hass, controller_id, area_assignments)
+        import asyncio
+
+        async def _delayed_assign() -> None:
+            await asyncio.sleep(5)
+            await _assign_areas(hass, controller_id, area_assignments)
+
+        hass.async_create_task(_delayed_assign())
 
 
 async def _assign_areas(

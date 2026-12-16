@@ -14,6 +14,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import HomeworksConfigEntry
 from .const import (
     CONF_ADDR,
+    CONF_AREA,
     CONF_BUTTONS,
     CONF_CONTROLLER_ID,
     CONF_KEYPADS,
@@ -43,6 +44,7 @@ async def async_setup_entry(
                 button[CONF_NAME],
                 button[CONF_NUMBER],
                 button[CONF_RELEASE_DELAY],
+                keypad.get(CONF_AREA),
             )
             entities.append(entity)
     async_add_entities(entities, True)
@@ -50,6 +52,8 @@ async def async_setup_entry(
 
 class HomeworksButton(HomeworksEntity, ButtonEntity):
     """Homeworks Button."""
+
+    _attr_icon = "mdi:gesture-tap-button"
 
     def __init__(
         self,
@@ -60,11 +64,14 @@ class HomeworksButton(HomeworksEntity, ButtonEntity):
         button_name: str,
         button_number: int,
         release_delay: float,
+        area: str | None = None,
     ) -> None:
         """Create device with Addr, name, and rate."""
         super().__init__(controller, controller_id, addr, button_number, button_name)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{controller_id}.{addr}")}, name=keypad_name
+            identifiers={(DOMAIN, f"{controller_id}.{addr}")},
+            name=keypad_name,
+            suggested_area=area,
         )
         self._release_delay = release_delay
 

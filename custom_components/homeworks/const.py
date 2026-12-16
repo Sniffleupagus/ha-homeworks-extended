@@ -3,6 +3,7 @@
 DOMAIN = "homeworks"
 
 CONF_ADDR = "addr"
+CONF_AREA = "area"
 CONF_BUTTONS = "buttons"
 CONF_CONTROLLER_ID = "controller_id"
 CONF_COVERS = "covers"
