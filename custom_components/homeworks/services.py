@@ -210,72 +210,70 @@ async def async_import_devices(service_call: ServiceCall) -> None:
     options = dict(entry.options)
     controller_id = options[CONF_CONTROLLER_ID]
 
-    existing_addrs = set()
-    for key in (CONF_DIMMERS, CONF_COVERS, CONF_FANS, CONF_SWITCHES, CONF_KEYPADS):
-        for dev in options.get(key, []):
-            existing_addrs.add(dev[CONF_ADDR])
-
-    added = {"lights": 0, "covers": 0, "fans": 0, "switches": 0, "keypads": 0}
-    # Collect addr -> area name for post-import device assignment
+    counts = {"lights": 0, "covers": 0, "fans": 0, "switches": 0, "keypads": 0}
     area_assignments: dict[str, str] = {}
+
+    def _upsert(existing: list[dict], incoming: dict, label: str) -> list[dict]:
+        """Replace entry with matching addr, or append if new."""
+        addr = incoming[CONF_ADDR]
+        for i, dev in enumerate(existing):
+            if dev[CONF_ADDR] == addr:
+                existing[i] = incoming
+                counts[label] += 1
+                return existing
+        existing.append(incoming)
+        counts[label] += 1
+        return existing
 
     dimmers = list(options.get(CONF_DIMMERS, []))
     for light in service_call.data.get("lights", []):
         addr = _ensure_brackets(light["addr"])
-        if addr not in existing_addrs:
-            dimmers.append({
-                CONF_ADDR: addr,
-                CONF_NAME: light["name"],
-                CONF_RATE: light.get("rate", 1.0),
-            })
-            existing_addrs.add(addr)
-            added["lights"] += 1
-            if "area" in light:
-                area_assignments[addr] = light["area"]
+        entry_data = {
+            CONF_ADDR: addr,
+            CONF_NAME: light["name"],
+            CONF_RATE: light.get("rate", 1.0),
+        }
+        _upsert(dimmers, entry_data, "lights")
+        if "area" in light:
+            area_assignments[addr] = light["area"]
     options[CONF_DIMMERS] = dimmers
 
     covers = list(options.get(CONF_COVERS, []))
     for cover in service_call.data.get("covers", []):
         addr = _ensure_brackets(cover["addr"])
-        if addr not in existing_addrs:
-            covers.append({
-                CONF_ADDR: addr,
-                CONF_NAME: cover["name"],
-            })
-            existing_addrs.add(addr)
-            added["covers"] += 1
-            if "area" in cover:
-                area_assignments[addr] = cover["area"]
+        entry_data = {
+            CONF_ADDR: addr,
+            CONF_NAME: cover["name"],
+        }
+        _upsert(covers, entry_data, "covers")
+        if "area" in cover:
+            area_assignments[addr] = cover["area"]
     options[CONF_COVERS] = covers
 
     fans = list(options.get(CONF_FANS, []))
     for fan in service_call.data.get("fans", []):
         addr = _ensure_brackets(fan["addr"])
-        if addr not in existing_addrs:
-            fans.append({
-                CONF_ADDR: addr,
-                CONF_NAME: fan["name"],
-                CONF_RATE: fan.get("rate", 1.0),
-            })
-            existing_addrs.add(addr)
-            added["fans"] += 1
-            if "area" in fan:
-                area_assignments[addr] = fan["area"]
+        entry_data = {
+            CONF_ADDR: addr,
+            CONF_NAME: fan["name"],
+            CONF_RATE: fan.get("rate", 1.0),
+        }
+        _upsert(fans, entry_data, "fans")
+        if "area" in fan:
+            area_assignments[addr] = fan["area"]
     options[CONF_FANS] = fans
 
     switches = list(options.get(CONF_SWITCHES, []))
     for switch in service_call.data.get("switches", []):
         addr = _ensure_brackets(switch["addr"])
-        if addr not in existing_addrs:
-            switches.append({
-                CONF_ADDR: addr,
-                CONF_NAME: switch["name"],
-                CONF_NUMBER: switch.get("number", 1),
-            })
-            existing_addrs.add(addr)
-            added["switches"] += 1
-            if "area" in switch:
-                area_assignments[addr] = switch["area"]
+        entry_data = {
+            CONF_ADDR: addr,
+            CONF_NAME: switch["name"],
+            CONF_NUMBER: switch.get("number", 1),
+        }
+        _upsert(switches, entry_data, "switches")
+        if "area" in switch:
+            area_assignments[addr] = switch["area"]
     options[CONF_SWITCHES] = switches
 
     from .const import CONF_LED, CONF_RELEASE_DELAY
@@ -283,28 +281,26 @@ async def async_import_devices(service_call: ServiceCall) -> None:
     keypads = list(options.get(CONF_KEYPADS, []))
     for kp in service_call.data.get("keypads", []):
         addr = _ensure_brackets(kp["addr"])
-        if addr not in existing_addrs:
-            buttons = []
-            for btn in kp.get("buttons", []):
-                buttons.append({
-                    CONF_NAME: btn["name"],
-                    CONF_NUMBER: btn["number"],
-                    CONF_LED: btn.get("led", True),
-                    CONF_RELEASE_DELAY: btn.get("release_delay", 0),
-                })
-            keypads.append({
-                CONF_ADDR: addr,
-                CONF_NAME: kp["name"],
-                CONF_BUTTONS: buttons,
+        buttons = []
+        for btn in kp.get("buttons", []):
+            buttons.append({
+                CONF_NAME: btn["name"],
+                CONF_NUMBER: btn["number"],
+                CONF_LED: btn.get("led", True),
+                CONF_RELEASE_DELAY: btn.get("release_delay", 0),
             })
-            existing_addrs.add(addr)
-            added["keypads"] += 1
-            if "area" in kp:
-                area_assignments[addr] = kp["area"]
+        entry_data = {
+            CONF_ADDR: addr,
+            CONF_NAME: kp["name"],
+            CONF_BUTTONS: buttons,
+        }
+        _upsert(keypads, entry_data, "keypads")
+        if "area" in kp:
+            area_assignments[addr] = kp["area"]
     options[CONF_KEYPADS] = keypads
 
     hass.config_entries.async_update_entry(entry, options=options)
-    _LOGGER.info("Imported devices: %s", added)
+    _LOGGER.info("Imported devices: %s", counts)
 
     if area_assignments:
         await _assign_areas(hass, controller_id, area_assignments)
