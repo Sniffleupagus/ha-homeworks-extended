@@ -13,6 +13,7 @@ from homeassistant.exceptions import ServiceValidationError
 from .const import (
     CONF_ADDR,
     CONF_BUTTONS,
+    CONF_CONTROLLER_ID,
     CONF_COVERS,
     CONF_DIMMERS,
     CONF_FANS,
@@ -60,12 +61,14 @@ SERVICE_IMPORT_DEVICES_SCHEMA = probatio.Schema(
                 probatio.Required("name"): str,
                 probatio.Required("addr"): str,
                 probatio.Optional("rate", default=1.0): probatio.Coerce(float),
+                probatio.Optional("area"): str,
             }
         ],
         probatio.Optional("covers", default=list): [
             {
                 probatio.Required("name"): str,
                 probatio.Required("addr"): str,
+                probatio.Optional("area"): str,
             }
         ],
         probatio.Optional("fans", default=list): [
@@ -73,6 +76,7 @@ SERVICE_IMPORT_DEVICES_SCHEMA = probatio.Schema(
                 probatio.Required("name"): str,
                 probatio.Required("addr"): str,
                 probatio.Optional("rate", default=1.0): probatio.Coerce(float),
+                probatio.Optional("area"): str,
             }
         ],
         probatio.Optional("switches", default=list): [
@@ -80,12 +84,14 @@ SERVICE_IMPORT_DEVICES_SCHEMA = probatio.Schema(
                 probatio.Required("name"): str,
                 probatio.Required("addr"): str,
                 probatio.Optional("number", default=1): int,
+                probatio.Optional("area"): str,
             }
         ],
         probatio.Optional("keypads", default=list): [
             {
                 probatio.Required("name"): str,
                 probatio.Required("addr"): str,
+                probatio.Optional("area"): str,
                 probatio.Optional("buttons", default=list): [
                     {
                         probatio.Required("name"): str,
@@ -202,6 +208,7 @@ async def async_import_devices(service_call: ServiceCall) -> None:
 
     entry = entries[0]
     options = dict(entry.options)
+    controller_id = options[CONF_CONTROLLER_ID]
 
     existing_addrs = set()
     for key in (CONF_DIMMERS, CONF_COVERS, CONF_FANS, CONF_SWITCHES, CONF_KEYPADS):
@@ -209,6 +216,8 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             existing_addrs.add(dev[CONF_ADDR])
 
     added = {"lights": 0, "covers": 0, "fans": 0, "switches": 0, "keypads": 0}
+    # Collect addr -> area name for post-import device assignment
+    area_assignments: dict[str, str] = {}
 
     dimmers = list(options.get(CONF_DIMMERS, []))
     for light in service_call.data.get("lights", []):
@@ -221,6 +230,8 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             })
             existing_addrs.add(addr)
             added["lights"] += 1
+            if "area" in light:
+                area_assignments[addr] = light["area"]
     options[CONF_DIMMERS] = dimmers
 
     covers = list(options.get(CONF_COVERS, []))
@@ -233,6 +244,8 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             })
             existing_addrs.add(addr)
             added["covers"] += 1
+            if "area" in cover:
+                area_assignments[addr] = cover["area"]
     options[CONF_COVERS] = covers
 
     fans = list(options.get(CONF_FANS, []))
@@ -246,6 +259,8 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             })
             existing_addrs.add(addr)
             added["fans"] += 1
+            if "area" in fan:
+                area_assignments[addr] = fan["area"]
     options[CONF_FANS] = fans
 
     switches = list(options.get(CONF_SWITCHES, []))
@@ -259,6 +274,8 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             })
             existing_addrs.add(addr)
             added["switches"] += 1
+            if "area" in switch:
+                area_assignments[addr] = switch["area"]
     options[CONF_SWITCHES] = switches
 
     from .const import CONF_LED, CONF_RELEASE_DELAY
@@ -282,10 +299,45 @@ async def async_import_devices(service_call: ServiceCall) -> None:
             })
             existing_addrs.add(addr)
             added["keypads"] += 1
+            if "area" in kp:
+                area_assignments[addr] = kp["area"]
     options[CONF_KEYPADS] = keypads
 
     hass.config_entries.async_update_entry(entry, options=options)
     _LOGGER.info("Imported devices: %s", added)
+
+    if area_assignments:
+        await _assign_areas(hass, controller_id, area_assignments)
+
+
+async def _assign_areas(
+    hass: HomeAssistant, controller_id: str, area_assignments: dict[str, str]
+) -> None:
+    """Assign imported devices to HA areas, creating areas if needed."""
+    from homeassistant.helpers import area_registry as ar, device_registry as dr
+
+    area_reg = ar.async_get(hass)
+    dev_reg = dr.async_get(hass)
+
+    area_cache: dict[str, str] = {}
+    assigned = 0
+    for addr, area_name in area_assignments.items():
+        if area_name not in area_cache:
+            area = area_reg.async_get_area_by_name(area_name)
+            if area is None:
+                area = area_reg.async_create(area_name)
+                _LOGGER.info("Created area: %s", area_name)
+            area_cache[area_name] = area.id
+
+        device_id = f"{controller_id}.{addr}"
+        device = dev_reg.async_get_device(identifiers={(DOMAIN, device_id)})
+        if device:
+            dev_reg.async_update_device(device.id, area_id=area_cache[area_name])
+            assigned += 1
+        else:
+            _LOGGER.debug("Device not yet registered for %s, skipping area", addr)
+
+    _LOGGER.info("Assigned %d devices to areas", assigned)
 
 
 async def async_update_connection(service_call: ServiceCall) -> None:

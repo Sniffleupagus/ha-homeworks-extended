@@ -1,19 +1,146 @@
-# Keypads and buttons extracted from Lutron Homeworks database
+# Complete device import from Lutron Homeworks database
 # HomworksRes-01aug2022.mdb
 #
-# To import: Developer Tools > Services (Actions)
+# Developer Tools > Services (Actions)
 # Switch to YAML mode, paste this entire file, click Call Service.
 #
-# Review and edit names before importing - these come from the
-# Lutron config DB engravings and may need cleanup.
+# Devices are assigned to areas automatically.
+# Existing devices (matching addr) are skipped.
 
 service: homeworks.import_devices
 data:
-  lights: []
+  lights:
+    - name: "Master Bedroom Center Surface Light"
+      addr: "[01:06:02]"
+      area: "Master Bedroom"
+    - name: "Master Bedroom Entry Light"
+      addr: "[01:06:03]"
+      area: "Master Bedroom"
+    - name: "Master Bath Cans over Tub"
+      addr: "[01:04:02]"
+      area: "Master Bath"
+    - name: "Master Bath Cans Over Sink"
+      addr: "[01:04:04]"
+      area: "Master Bath"
+    - name: "Master Bath Sconces"
+      addr: "[01:04:03]"
+      area: "Master Bath"
+    - name: "Sun Room Exterior Lights"
+      addr: "[01:05:03]"
+      area: "Sun Room"
+    - name: "Sun Room Can Lights"
+      addr: "[01:07:03]"
+      area: "Sun Room"
+    - name: "Master Shower Shower Cans"
+      addr: "[01:07:02]"
+      area: "Master Shower"
+    - name: "Master Shower Entry Can"
+      addr: "[01:04:01]"
+      area: "Master Shower"
+    - name: "Master Shower Fan Light"
+      addr: "[01:03:04]"
+      area: "Master Shower"
+    - name: "Master Toilet Toilet Sconce"
+      addr: "[01:07:01]"
+      area: "Master Toilet"
+    - name: "Breeze Way Dn Lts 4 cans"
+      addr: "[01:04:01]"
+      area: "Breeze Way"
+    - name: "Family Room Ext Wall Sconce"
+      addr: "[01:04:05]"
+      area: "Family Room"
+    - name: "Family Room Ext Floods"
+      addr: "[01:04:03]"
+      area: "Family Room"
+    - name: "Office 6 Cans"
+      addr: "[01:08:01]"
+      area: "Office"
+    - name: "Office 4 Cans"
+      addr: "[01:05:02]"
+      area: "Office"
+    - name: "Kitchen Ext 3 cans"
+      addr: "[01:02:04]"
+      area: "Kitchen"
+    - name: "Media Room 1 Nook Cans"
+      addr: "[01:03:02]"
+      area: "Media Room 1"
+    - name: "Media Room 1 Center Cans"
+      addr: "[01:06:01]"
+      area: "Media Room 1"
+    - name: "Media Room 1 Outer Cans"
+      addr: "[01:03:03]"
+      area: "Media Room 1"
+    - name: "Media Room 1 Stairs Cans"
+      addr: "[01:03:01]"
+      area: "Media Room 1"
+    - name: "Media Room 1 Pendants"
+      addr: "[01:05:04]"
+      area: "Media Room 1"
+    - name: "Office Toilet Light in Fan"
+      addr: "[01:08:02]"
+      area: "Office Toilet"
+    - name: "Hallway Master Bed Hall"
+      addr: "[01:03:01]"
+      area: "Hallway"
+    - name: "Guest Bedroom 1 Downlight 1"
+      addr: "[01:03:02]"
+      area: "Guest Bedroom 1"
+    - name: "Guest Bedroom 2 Downlight 1"
+      addr: "[01:03:04]"
+      area: "Guest Bedroom 2"
+    - name: "Foyer Downlight 1"
+      addr: "[01:02:08]"
+      area: "Foyer"
+    - name: "Kitchen Single Pendant"
+      addr: "[01:02:05]"
+      area: "Kitchen"
+    - name: "Kitchen 5 Can Dn Lts"
+      addr: "[01:02:01]"
+      area: "Kitchen"
+    - name: "Kitchen Over Sink"
+      addr: "[01:02:03]"
+      area: "Kitchen"
+    - name: "Kitchen China Cabinet"
+      addr: "[01:02:06]"
+      area: "Kitchen"
+    - name: "Kitchen Under Cabinet"
+      addr: "[01:02:02]"
+      area: "Kitchen"
+    - name: "Family Room Walkway Cans"
+      addr: "[01:04:02]"
+      area: "Family Room"
+    - name: "Family Room Center Cans"
+      addr: "[01:04:06]"
+      area: "Family Room"
+    - name: "Hallway Top of Stairs"
+      addr: "[01:03:03]"
+      area: "Hallway"
+    - name: "Foyer Outside Can"
+      addr: "[01:02:07]"
+      area: "Foyer"
+    - name: "Dining Room Downlight 1"
+      addr: "[01:04:08]"
+      area: "Dining Room"
+    - name: "Master Bath Center Cans"
+      addr: "[01:06:04]"
+      area: "Master Bath"
+    - name: "Family Room Fireplace Cans"
+      addr: "[01:04:07]"
+      area: "Family Room"
+    - name: "Office Entry"
+      addr: "[01:05:01]"
+      area: "Office"
+    - name: "Office Toilet Sconces"
+      addr: "[01:07:04]"
+      area: "Office Toilet"
+    - name: "Guest Bath Downlight 1"
+      addr: "[01:03:05]"
+      area: "Guest Bath"
   keypads:
     # STWD-4S in Office (Control Station 1)
     - name: "Office Keypad"
-      addr: "[01:06:16]"
+      addr: "[01:-1:16]"
+      area: "Office"
       buttons:
         - name: "All On"
           number: 1
@@ -38,7 +165,8 @@ data:
           led: true
     # STWD-4S in Office Toilet (Control Station 1)
     - name: "Office Toilet Keypad 1"
-      addr: "[01:06:15]"
+      addr: "[01:-1:15]"
+      area: "Office Toilet"
       buttons:
         - name: "All On 90"
           number: 1
@@ -63,7 +191,8 @@ data:
           led: true
     # STWD-3B in Master Toilet (Control Station 1)
     - name: "Master Toilet Keypad 1"
-      addr: "[01:06:03]"
+      addr: "[01:-1:03]"
+      area: "Master Toilet"
       buttons:
         - name: "Button 2"
           number: 2
@@ -76,14 +205,16 @@ data:
           led: true
     # STWD-1B in Master Toilet (Control Station 1)
     - name: "Master Toilet Keypad 2"
-      addr: "[01:06:04]"
+      addr: "[01:-1:04]"
+      area: "Master Toilet"
       buttons:
         - name: "Button 4"
           number: 4
           led: true
     # STWD-4S in Master Shower (Control Station 1)
     - name: "Master Shower Keypad 1"
-      addr: "[01:06:01]"
+      addr: "[01:-1:01]"
+      area: "Master Shower"
       buttons:
         - name: "All 50/90"
           number: 1
@@ -108,7 +239,8 @@ data:
           led: true
     # STWD-3B in Master Shower (Control Station 1)
     - name: "Master Shower Keypad 2"
-      addr: "[01:06:02]"
+      addr: "[01:-1:02]"
+      area: "Master Shower"
       buttons:
         - name: "High"
           number: 2
@@ -121,7 +253,8 @@ data:
           led: true
     # STWD-5BRL in Master Bedroom (In Main Room)
     - name: "Master Bedroom In Main Room"
-      addr: "[01:06:12]"
+      addr: "[01:-1:12]"
+      area: "Master Bedroom"
       buttons:
         - name: "Bedroom"
           number: 1
@@ -146,7 +279,8 @@ data:
           led: true
     # STWD-4S in Master Bath (Control Station 1)
     - name: "Master Bath Keypad"
-      addr: "[01:06:05]"
+      addr: "[01:-1:05]"
+      area: "Master Bath"
       buttons:
         - name: "All"
           number: 1
@@ -171,7 +305,8 @@ data:
           led: true
     # STWD-6BRL in Sun Room (Control Station 2)
     - name: "Sun Room Keypad 1"
-      addr: "[01:06:19]"
+      addr: "[01:-1:19]"
+      area: "Sun Room"
       buttons:
         - name: "Sunroom"
           number: 1
@@ -199,7 +334,8 @@ data:
           led: true
     # STWD-6BRL in Foyer (Whole House)
     - name: "Foyer Whole House"
-      addr: "[01:06:13]"
+      addr: "[01:-1:13]"
+      area: "Foyer"
       buttons:
         - name: "All House"
           number: 1
@@ -227,7 +363,8 @@ data:
           led: true
     # STWD-4B in Master Bedroom (By Entry)
     - name: "Master Bedroom By Entry"
-      addr: "[01:06:10]"
+      addr: "[01:-1:10]"
+      area: "Master Bedroom"
       buttons:
         - name: "On"
           number: 1
@@ -243,7 +380,8 @@ data:
           led: true
     # STWD-3B in Sun Room (Control Station 2)
     - name: "Sun Room Keypad 2"
-      addr: "[01:06:06]"
+      addr: "[01:-1:06]"
+      area: "Sun Room"
       buttons:
         - name: "High"
           number: 2
@@ -256,7 +394,8 @@ data:
           led: true
     # STWD-6BRL in Sun Room (By Skylights)
     - name: "Sun Room By Skylights"
-      addr: "[01:06:09]"
+      addr: "[01:-1:09]"
+      area: "Sun Room"
       buttons:
         - name: "Lights"
           number: 1
@@ -284,7 +423,7 @@ data:
           led: true
     # Phantom in Phantom Control (media room lights)
     - name: "Phantom Control media room lights"
-      addr: "[01:06:20]"
+      addr: "[01:-1:20]"
       buttons:
         - name: "Shade open"
           number: 1
@@ -339,7 +478,8 @@ data:
           led: true
     # STWD-5BRL in Breeze Way (Btm of Stairs)
     - name: "Breeze Way Btm of Stairs"
-      addr: "[01:06:18]"
+      addr: "[01:-1:18]"
+      area: "Breeze Way"
       buttons:
         - name: "All On"
           number: 1
@@ -367,7 +507,7 @@ data:
           led: true
     # Phantom in Phantom Control (skylights)
     - name: "Phantom Control skylights"
-      addr: "[01:06:21]"
+      addr: "[01:-1:21]"
       buttons:
         - name: "media m1 o"
           number: 1
@@ -407,7 +547,7 @@ data:
           led: true
     # Phantom in Phantom Control (skylights 2)
     - name: "Phantom Control skylights 2"
-      addr: "[01:06:22]"
+      addr: "[01:-1:22]"
       buttons:
         - name: "sun t m1 o"
           number: 1
@@ -456,7 +596,7 @@ data:
           led: true
     # Phantom in Phantom Control (skylight stop)
     - name: "Phantom Control skylight stop"
-      addr: "[01:06:23]"
+      addr: "[01:-1:23]"
       buttons:
         - name: "media m1 st"
           number: 1
@@ -496,7 +636,7 @@ data:
           led: true
     # Phantom in Phantom Control (Control Station 5)
     - name: "Phantom Control Keypad"
-      addr: "[01:06:24]"
+      addr: "[01:-1:24]"
       buttons:
         - name: "Watch tv"
           number: 1
@@ -551,10 +691,12 @@ data:
           led: true
     # HWD-SV-5B in Media Room 1 (Shade Control)
     - name: "Media Room 1 Shade Control"
-      addr: "[01:06:11]"
+      addr: "[01:-1:11]"
+      area: "Media Room 1"
     # STWD-3B in Office Toilet (Control Station 2)
     - name: "Office Toilet Keypad 2"
-      addr: "[01:06:17]"
+      addr: "[01:-1:17]"
+      area: "Office Toilet"
       buttons:
         - name: "Button 2"
           number: 2
