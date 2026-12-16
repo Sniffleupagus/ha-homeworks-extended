@@ -51,7 +51,11 @@ async def async_setup_entry(
 class HomeworksFan(HomeworksEntity, FanEntity):
     """Homeworks ceiling fan controlled via a dimmer module."""
 
-    _attr_supported_features = FanEntityFeature.SET_SPEED
+    _attr_supported_features = (
+        FanEntityFeature.SET_SPEED
+        | FanEntityFeature.TURN_ON
+        | FanEntityFeature.TURN_OFF
+    )
     _attr_speed_count = len(_SPEED_LEVELS)
 
     def __init__(
