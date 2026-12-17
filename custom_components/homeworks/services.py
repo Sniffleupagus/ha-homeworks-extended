@@ -213,21 +213,9 @@ async def async_import_devices(service_call: ServiceCall) -> None:
     counts = {"lights": 0, "covers": 0, "fans": 0, "switches": 0, "keypads": 0}
     area_assignments: dict[str, str] = {}
 
-    def _upsert(existing: list[dict], incoming: dict, label: str) -> list[dict]:
-        """Replace entry with matching addr, or append if new."""
-        addr = incoming[CONF_ADDR]
-        for i, dev in enumerate(existing):
-            if dev[CONF_ADDR] == addr:
-                existing[i] = incoming
-                counts[label] += 1
-                return existing
-        existing.append(incoming)
-        counts[label] += 1
-        return existing
-
     from .const import CONF_AREA, CONF_LED, CONF_RELEASE_DELAY
 
-    dimmers = list(options.get(CONF_DIMMERS, []))
+    dimmers: list[dict] = []
     for light in service_call.data.get("lights", []):
         addr = _ensure_brackets(light["addr"])
         entry_data = {
@@ -238,10 +226,11 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         if "area" in light:
             entry_data[CONF_AREA] = light["area"]
             area_assignments[addr] = light["area"]
-        _upsert(dimmers, entry_data, "lights")
+        dimmers.append(entry_data)
+        counts["lights"] += 1
     options[CONF_DIMMERS] = dimmers
 
-    covers = list(options.get(CONF_COVERS, []))
+    covers: list[dict] = []
     for cover in service_call.data.get("covers", []):
         addr = _ensure_brackets(cover["addr"])
         entry_data = {
@@ -251,10 +240,11 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         if "area" in cover:
             entry_data[CONF_AREA] = cover["area"]
             area_assignments[addr] = cover["area"]
-        _upsert(covers, entry_data, "covers")
+        covers.append(entry_data)
+        counts["covers"] += 1
     options[CONF_COVERS] = covers
 
-    fans = list(options.get(CONF_FANS, []))
+    fans: list[dict] = []
     for fan in service_call.data.get("fans", []):
         addr = _ensure_brackets(fan["addr"])
         entry_data = {
@@ -265,10 +255,11 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         if "area" in fan:
             entry_data[CONF_AREA] = fan["area"]
             area_assignments[addr] = fan["area"]
-        _upsert(fans, entry_data, "fans")
+        fans.append(entry_data)
+        counts["fans"] += 1
     options[CONF_FANS] = fans
 
-    switches = list(options.get(CONF_SWITCHES, []))
+    switches: list[dict] = []
     for switch in service_call.data.get("switches", []):
         addr = _ensure_brackets(switch["addr"])
         entry_data = {
@@ -279,10 +270,11 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         if "area" in switch:
             entry_data[CONF_AREA] = switch["area"]
             area_assignments[addr] = switch["area"]
-        _upsert(switches, entry_data, "switches")
+        switches.append(entry_data)
+        counts["switches"] += 1
     options[CONF_SWITCHES] = switches
 
-    keypads = list(options.get(CONF_KEYPADS, []))
+    keypads: list[dict] = []
     for kp in service_call.data.get("keypads", []):
         addr = _ensure_brackets(kp["addr"])
         buttons = []
@@ -301,7 +293,8 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         if "area" in kp:
             entry_data[CONF_AREA] = kp["area"]
             area_assignments[addr] = kp["area"]
-        _upsert(keypads, entry_data, "keypads")
+        keypads.append(entry_data)
+        counts["keypads"] += 1
     options[CONF_KEYPADS] = keypads
 
     hass.config_entries.async_update_entry(entry, options=options)
