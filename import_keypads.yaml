@@ -3,13 +3,6 @@
 #
 # Developer Tools > Services (Actions)
 # Switch to YAML mode, paste this entire file, click Call Service.
-#
-# Devices are upserted (add or update) and assigned to areas.
-# Includes standalone keypads, dimmer built-in buttons, and all lights.
-#
-# Dimmer buttons: 1=toggle, 5=dim up, 6=dim down
-# Keypad buttons numbered from Lutron DB (btn_seq + 1)
-# Hold and double-tap events also supported (v0.3.0+)
 
 service: homeworks.import_devices
 data:
@@ -141,210 +134,172 @@ data:
       addr: "[01:03:05]"
       area: "Guest Bath"
   keypads:
-    # STWD-5BRL in Master Bedroom (In Main Room)
     - name: "Master Bedroom In Main Room"
       addr: "[01:06:12]"
       area: "Master Bedroom"
       buttons:
-        - name: "Bedroom"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "Sunroom"
+        - name: "Button 2"
           number: 2
           led: true
-        - name: "Balcony"
+        - name: "Button 3"
           number: 3
           led: true
-        - name: "Backyard"
+        - name: "Button 4"
           number: 4
           led: true
-        - name: "Off"
+        - name: "Button 5"
           number: 5
           led: true
-        - name: "Raise"
+        - name: "Button 6"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 7"
           number: 24
           led: true
-    # STWD-4S in Master Shower (Control Station 1)
     - name: "Master Shower Keypad 1"
       addr: "[01:06:01]"
       area: "Master Shower"
       buttons:
-        - name: "All 50/90"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "Entry"
+        - name: "Button 2"
           number: 2
           led: true
-        - name: "Fan Light"
+        - name: "Button 3"
           number: 3
           led: true
-        - name: "Shower"
+        - name: "Button 4"
           number: 4
           led: true
-        - name: "All Off"
+        - name: "Button 5"
           number: 6
           led: true
-        - name: "Raise"
+        - name: "Button 6"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 7"
           number: 24
           led: true
-    # STWD-3B in Master Shower (Control Station 1)
     - name: "Master Shower Keypad 2"
       addr: "[01:06:02]"
       area: "Master Shower"
       buttons:
-        - name: "High"
+        - name: "Button 1"
           number: 2
           led: true
-        - name: "Off 5 min"
+        - name: "Button 2"
           number: 4
           led: true
-        - name: "Off 30 min"
+        - name: "Button 3"
           number: 6
           led: true
-    # STWD-3B in Master Toilet (Control Station 1)
     - name: "Master Toilet Keypad 1"
       addr: "[01:06:03]"
       area: "Master Toilet"
       buttons:
-        - name: "Button 2"
+        - name: "Button 1"
           number: 2
           led: true
-        - name: "Button 4"
+        - name: "Button 2"
           number: 4
           led: true
-        - name: "Button 6"
+        - name: "Button 3"
           number: 6
           led: true
-    # STWD-1B in Master Toilet (Control Station 1)
     - name: "Master Toilet Keypad 2"
       addr: "[01:06:04]"
       area: "Master Toilet"
       buttons:
-        - name: "Button 4"
+        - name: "Button 1"
           number: 4
           led: true
-    # STWD-4S in Office (Control Station 1)
     - name: "Office Keypad"
       addr: "[01:06:16]"
       area: "Office"
       buttons:
-        - name: "All On"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "Daisy"
+        - name: "Button 2"
           number: 2
           led: true
-        - name: "Movie"
+        - name: "Button 3"
           number: 3
           led: true
-        - name: "Bed"
+        - name: "Button 4"
           number: 4
           led: true
-        - name: "All Off"
+        - name: "Button 5"
           number: 6
           led: true
-        - name: "Raise"
+        - name: "Button 6"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 7"
           number: 24
           led: true
-    # STWD-4S in Office Toilet (Control Station 1)
     - name: "Office Toilet Keypad 1"
       addr: "[01:06:15]"
       area: "Office Toilet"
       buttons:
-        - name: "All On 90"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "All On 50"
+        - name: "Button 2"
           number: 2
           led: true
-        - name: "Toilette"
+        - name: "Button 3"
           number: 3
           led: true
-        - name: "Sconces"
+        - name: "Button 4"
           number: 4
           led: true
-        - name: "All Off"
+        - name: "Button 5"
           number: 6
           led: true
-        - name: "Raise"
+        - name: "Button 6"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 7"
           number: 24
           led: true
-    # STWD-4S in Master Bath (Control Station 1)
     - name: "Master Bath Keypad"
       addr: "[01:06:05]"
       area: "Master Bath"
       buttons:
-        - name: "All"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "Sconces"
+        - name: "Button 2"
           number: 2
           led: true
-        - name: "Over sink"
+        - name: "Button 3"
           number: 3
           led: true
-        - name: "Ceiling"
+        - name: "Button 4"
           number: 4
           led: true
-        - name: "All Off"
+        - name: "Button 5"
           number: 6
           led: true
-        - name: "Raise"
+        - name: "Button 6"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 7"
           number: 24
           led: true
-    # STWD-6BRL in Sun Room (Control Station 2)
     - name: "Sun Room Keypad 1"
       addr: "[01:06:19]"
       area: "Sun Room"
       buttons:
-        - name: "Sunroom"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "Balcony"
-          number: 2
-          led: true
-        - name: "Media"
-          number: 3
-          led: true
-        - name: "Kitchen"
-          number: 4
-          led: true
-        - name: "Guest"
-          number: 5
-          led: true
-        - name: "Sun Off"
-          number: 6
-          led: true
-        - name: "Raise"
-          number: 23
-          led: true
-        - name: "Lower"
-          number: 24
-          led: true
-    # STWD-6BRL in Foyer (Whole House)
-    - name: "Foyer Whole House"
-      addr: "[01:06:13]"
-      area: "Foyer"
-      buttons:
-        - name: "All House"
-          number: 1
-          led: true
-        - name: "Fans Off"
+        - name: "Button 2"
           number: 2
           led: true
         - name: "Button 3"
@@ -359,302 +314,113 @@ data:
         - name: "Button 6"
           number: 6
           led: true
-        - name: "Raise"
+        - name: "Button 7"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 8"
           number: 24
           led: true
-    # STWD-4B in Master Bedroom (By Entry)
+    - name: "Foyer Whole House"
+      addr: "[01:06:13]"
+      area: "Foyer"
+      buttons:
+        - name: "Button 1"
+          number: 1
+          led: true
+        - name: "Button 2"
+          number: 2
+          led: true
+        - name: "Button 3"
+          number: 3
+          led: true
+        - name: "Button 4"
+          number: 4
+          led: true
+        - name: "Button 5"
+          number: 5
+          led: true
+        - name: "Button 6"
+          number: 6
+          led: true
+        - name: "Button 7"
+          number: 23
+          led: true
+        - name: "Button 8"
+          number: 24
+          led: true
     - name: "Master Bedroom By Entry"
       addr: "[01:06:10]"
       area: "Master Bedroom"
       buttons:
-        - name: "On"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "Path"
+        - name: "Button 2"
           number: 3
           led: true
-        - name: "Lockdown"
+        - name: "Button 3"
           number: 5
           led: true
-        - name: "Off"
+        - name: "Button 4"
           number: 7
           led: true
-    # STWD-3B in Sun Room (Control Station 2)
     - name: "Sun Room Keypad 2"
       addr: "[01:06:06]"
       area: "Sun Room"
       buttons:
-        - name: "High"
+        - name: "Button 1"
           number: 2
           led: true
-        - name: "Medium"
+        - name: "Button 2"
           number: 4
           led: true
-        - name: "Low"
+        - name: "Button 3"
           number: 6
           led: true
-    # STWD-6BRL in Sun Room (By Skylights)
     - name: "Sun Room By Skylights"
       addr: "[01:06:09]"
       area: "Sun Room"
       buttons:
-        - name: "Lights"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "Balcony"
+        - name: "Button 2"
           number: 2
           led: true
-        - name: "Media"
+        - name: "Button 3"
           number: 3
           led: true
-        - name: "Office"
+        - name: "Button 4"
           number: 4
           led: true
-        - name: "Vacation"
+        - name: "Button 5"
           number: 5
           led: true
-        - name: "G'night"
+        - name: "Button 6"
           number: 6
           led: true
-        - name: "Raise"
+        - name: "Button 7"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 8"
           number: 24
           led: true
-    # Phantom in Phantom Control (media room lights)
     - name: "Phantom Control media room lights"
       addr: "[01:06:20]"
       buttons:
-        - name: "Shade open"
+        - name: "Button 1"
           number: 1
           led: true
-        - name: "shade 25%"
+        - name: "Button 2"
           number: 2
           led: true
-        - name: "shade 50%"
+        - name: "Button 3"
           number: 3
           led: true
-        - name: "Shade 75%"
+        - name: "Button 4"
           number: 4
           led: true
-        - name: "shade close"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "All on"
-          number: 9
-          led: true
-        - name: "play"
-          number: 10
-          led: true
-        - name: "tv"
-          number: 11
-          led: true
-        - name: "movie"
-          number: 12
-          led: true
-        - name: "Button 13"
-          number: 13
-          led: true
-        - name: "welcome ho"
-          number: 14
-          led: true
-        - name: "Party"
-          number: 15
-          led: true
-        - name: "Raise"
-          number: 23
-          led: true
-        - name: "Lower"
-          number: 24
-          led: true
-    # STWD-5BRL in Breeze Way (Btm of Stairs)
-    - name: "Breeze Way Btm of Stairs"
-      addr: "[01:06:18]"
-      area: "Breeze Way"
-      buttons:
-        - name: "All On"
-          number: 1
-          led: true
-        - name: "Stairs"
-          number: 2
-          led: true
-        - name: "Path 1"
-          number: 3
-          led: true
-        - name: "Path 2"
-          number: 4
-          led: true
-        - name: "Media Off"
-          number: 5
-          led: true
-        - name: "Button 20"
-          number: 20
-          led: true
-        - name: "Raise"
-          number: 23
-          led: true
-        - name: "Lower"
-          number: 24
-          led: true
-    # Phantom in Phantom Control (skylights)
-    - name: "Phantom Control skylights"
-      addr: "[01:06:21]"
-      buttons:
-        - name: "media m1 o"
-          number: 1
-          led: true
-        - name: "mdia m1 c"
-          number: 2
-          led: true
-        - name: "media m2 o"
-          number: 3
-          led: true
-        - name: "media m2 c"
-          number: 4
-          led: true
-        - name: "media m3 o"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "media m3 c"
-          number: 9
-          led: true
-        - name: "sun b m1 o"
-          number: 10
-          led: true
-        - name: "sun b m1 c"
-          number: 11
-          led: true
-        - name: "sun b m2 o"
-          number: 12
-          led: true
-    # Phantom in Phantom Control (skylights 2)
-    - name: "Phantom Control skylights 2"
-      addr: "[01:06:22]"
-      buttons:
-        - name: "sun t m1 o"
-          number: 1
-          led: true
-        - name: "sun t m1 c"
-          number: 2
-          led: true
-        - name: "sun t m2 o"
-          number: 3
-          led: true
-        - name: "sun t m2 c"
-          number: 4
-          led: true
-        - name: "sun t m3 o"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "sun t m3 o"
-          number: 9
-          led: true
-        - name: "MB M1 O"
-          number: 10
-          led: true
-        - name: "MB M1 C"
-          number: 11
-          led: true
-        - name: "MB M2 O"
-          number: 12
-          led: true
-        - name: "MB M2 C"
-          number: 13
-          led: true
-        - name: "MB M3 O"
-          number: 14
-          led: true
-        - name: "MB M3 C"
-          number: 15
-          led: true
-    # Phantom in Phantom Control (skylight stop)
-    - name: "Phantom Control skylight stop"
-      addr: "[01:06:23]"
-      buttons:
-        - name: "media m1 st"
-          number: 1
-          led: true
-        - name: "media m2 st"
-          number: 2
-          led: true
-        - name: "media m3 st"
-          number: 3
-          led: true
-        - name: "sun m1 stop"
-          number: 4
-          led: true
-        - name: "sun m2 stop"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "sun m3 stop"
-          number: 9
-          led: true
-        - name: "su t m1 stop"
-          number: 10
-          led: true
-        - name: "su t m2 stop"
-          number: 11
-          led: true
-        - name: "su t m3 stop"
-          number: 12
-          led: true
-    # Phantom in Phantom Control (Control Station 5)
-    - name: "Phantom Control Keypad"
-      addr: "[01:06:24]"
-      buttons:
-        - name: "Watch tv"
-          number: 1
-          led: true
-        - name: "read"
-          number: 2
-          led: true
-        - name: "romantic"
-          number: 3
-          led: true
-        - name: "lounging"
-          number: 4
-          led: true
-        - name: "good night"
+        - name: "Button 5"
           number: 5
           led: true
         - name: "Button 6"
@@ -681,313 +447,499 @@ data:
         - name: "Button 13"
           number: 13
           led: true
-        - name: "All on"
+        - name: "Button 14"
           number: 14
           led: true
-        - name: "Nook"
+        - name: "Button 15"
           number: 15
           led: true
-        - name: "Raise"
+        - name: "Button 16"
           number: 23
           led: true
-        - name: "Lower"
+        - name: "Button 17"
           number: 24
           led: true
-    # HWD-SV-5B in Media Room 1 (Shade Control)
-    - name: "Media Room 1 Shade Control"
-      addr: "[01:06:11]"
-      area: "Media Room 1"
-    # STWD-3B in Office Toilet (Control Station 2)
-    - name: "Office Toilet Keypad 2"
-      addr: "[01:06:17]"
-      area: "Office Toilet"
+    - name: "Breeze Way Btm of Stairs"
+      addr: "[01:06:18]"
+      area: "Breeze Way"
       buttons:
+        - name: "Button 1"
+          number: 1
+          led: true
         - name: "Button 2"
           number: 2
+          led: true
+        - name: "Button 3"
+          number: 3
           led: true
         - name: "Button 4"
           number: 4
           led: true
+        - name: "Button 5"
+          number: 5
+          led: true
+        - name: "Button 6"
+          number: 20
+          led: true
+        - name: "Button 7"
+          number: 23
+          led: true
+        - name: "Button 8"
+          number: 24
+          led: true
+    - name: "Phantom Control skylights"
+      addr: "[01:06:21]"
+      buttons:
+        - name: "Button 1"
+          number: 1
+          led: true
+        - name: "Button 2"
+          number: 2
+          led: true
+        - name: "Button 3"
+          number: 3
+          led: true
+        - name: "Button 4"
+          number: 4
+          led: true
+        - name: "Button 5"
+          number: 5
+          led: true
         - name: "Button 6"
           number: 6
           led: true
-    # HWD-6D dimmer in Kitchen (By Sink Dn Lts)
+        - name: "Button 7"
+          number: 7
+          led: true
+        - name: "Button 8"
+          number: 8
+          led: true
+        - name: "Button 9"
+          number: 9
+          led: true
+        - name: "Button 10"
+          number: 10
+          led: true
+        - name: "Button 11"
+          number: 11
+          led: true
+        - name: "Button 12"
+          number: 12
+          led: true
+    - name: "Phantom Control skylights 2"
+      addr: "[01:06:22]"
+      buttons:
+        - name: "Button 1"
+          number: 1
+          led: true
+        - name: "Button 2"
+          number: 2
+          led: true
+        - name: "Button 3"
+          number: 3
+          led: true
+        - name: "Button 4"
+          number: 4
+          led: true
+        - name: "Button 5"
+          number: 5
+          led: true
+        - name: "Button 6"
+          number: 6
+          led: true
+        - name: "Button 7"
+          number: 7
+          led: true
+        - name: "Button 8"
+          number: 8
+          led: true
+        - name: "Button 9"
+          number: 9
+          led: true
+        - name: "Button 10"
+          number: 10
+          led: true
+        - name: "Button 11"
+          number: 11
+          led: true
+        - name: "Button 12"
+          number: 12
+          led: true
+        - name: "Button 13"
+          number: 13
+          led: true
+        - name: "Button 14"
+          number: 14
+          led: true
+        - name: "Button 15"
+          number: 15
+          led: true
+    - name: "Phantom Control skylight stop"
+      addr: "[01:06:23]"
+      buttons:
+        - name: "Button 1"
+          number: 1
+          led: true
+        - name: "Button 2"
+          number: 2
+          led: true
+        - name: "Button 3"
+          number: 3
+          led: true
+        - name: "Button 4"
+          number: 4
+          led: true
+        - name: "Button 5"
+          number: 5
+          led: true
+        - name: "Button 6"
+          number: 6
+          led: true
+        - name: "Button 7"
+          number: 7
+          led: true
+        - name: "Button 8"
+          number: 8
+          led: true
+        - name: "Button 9"
+          number: 9
+          led: true
+        - name: "Button 10"
+          number: 10
+          led: true
+        - name: "Button 11"
+          number: 11
+          led: true
+        - name: "Button 12"
+          number: 12
+          led: true
+    - name: "Phantom Control Keypad"
+      addr: "[01:06:24]"
+      buttons:
+        - name: "Button 1"
+          number: 1
+          led: true
+        - name: "Button 2"
+          number: 2
+          led: true
+        - name: "Button 3"
+          number: 3
+          led: true
+        - name: "Button 4"
+          number: 4
+          led: true
+        - name: "Button 5"
+          number: 5
+          led: true
+        - name: "Button 6"
+          number: 6
+          led: true
+        - name: "Button 7"
+          number: 7
+          led: true
+        - name: "Button 8"
+          number: 8
+          led: true
+        - name: "Button 9"
+          number: 9
+          led: true
+        - name: "Button 10"
+          number: 10
+          led: true
+        - name: "Button 11"
+          number: 11
+          led: true
+        - name: "Button 12"
+          number: 12
+          led: true
+        - name: "Button 13"
+          number: 13
+          led: true
+        - name: "Button 14"
+          number: 14
+          led: true
+        - name: "Button 15"
+          number: 15
+          led: true
+        - name: "Button 16"
+          number: 23
+          led: true
+        - name: "Button 17"
+          number: 24
+          led: true
+    - name: "Media Room 1 Shade Control"
+      addr: "[01:06:11]"
+      area: "Media Room 1"
+    - name: "Office Toilet Keypad 2"
+      addr: "[01:06:17]"
+      area: "Office Toilet"
+      buttons:
+        - name: "Button 1"
+          number: 2
+          led: true
+        - name: "Button 2"
+          number: 4
+          led: true
+        - name: "Button 3"
+          number: 6
+          led: true
     - name: "Kitchen By Sink Dn Lts"
       addr: "[01:02:03]"
       area: "Kitchen"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Family Room (At Double Doors)
     - name: "Family Room At Double Doors 1"
       addr: "[01:04:03]"
       area: "Family Room"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Family Room (At Breeze Way Entr)
     - name: "Family Room At Breeze Way Entr 1"
       addr: "[01:04:01]"
       area: "Family Room"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Family Room (At Breeze Way Entr)
     - name: "Family Room At Breeze Way Entr 2"
       addr: "[01:04:02]"
       area: "Family Room"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Kitchen (China Cabinet Lts)
     - name: "Kitchen China Cabinet Lts"
       addr: "[01:02:06]"
       area: "Kitchen"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Kitchen (Under Cabinet)
     - name: "Kitchen Under Cabinet"
       addr: "[01:02:02]"
       area: "Kitchen"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Guest Bedroom 1 (Control Station 1)
     - name: "Guest Bedroom 1 Control Station 1"
       addr: "[01:03:02]"
       area: "Guest Bedroom 1"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Guest Bedroom 2 (Control Station 1)
     - name: "Guest Bedroom 2 Control Station 1"
       addr: "[01:03:04]"
       area: "Guest Bedroom 2"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Kitchen (Side Door Entry)
     - name: "Kitchen Side Door Entry 1"
       addr: "[01:02:01]"
       area: "Kitchen"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Kitchen (Single Pendant)
     - name: "Kitchen Single Pendant"
       addr: "[01:02:05]"
       area: "Kitchen"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Foyer (Entry Lts Control)
     - name: "Foyer Entry Lts Control 1"
       addr: "[01:02:07]"
       area: "Foyer"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Foyer (Entry Lts Control)
     - name: "Foyer Entry Lts Control 2"
       addr: "[01:02:08]"
       area: "Foyer"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Family Room (Entry from Foyer)
     - name: "Family Room Entry from Foyer"
       addr: "[01:04:06]"
       area: "Family Room"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Kitchen (Side Door Entry)
     - name: "Kitchen Side Door Entry 2"
       addr: "[01:02:04]"
       area: "Kitchen"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Family Room (At Double Doors)
     - name: "Family Room At Double Doors 2"
       addr: "[01:04:05]"
       area: "Family Room"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Hallway (Top of Stairs)
     - name: "Hallway Top of Stairs"
       addr: "[01:03:03]"
       area: "Hallway"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Family Room (By TV Center)
     - name: "Family Room By TV Center"
       addr: "[01:04:07]"
       area: "Family Room"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Dining Room (Control Station 1)
     - name: "Dining Room Control Station 1"
       addr: "[01:04:08]"
       area: "Dining Room"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Hallway (Master Bed)
     - name: "Hallway Master Bed"
       addr: "[01:03:01]"
       area: "Hallway"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
-    # HWD-6D dimmer in Guest Bath (Control Station 1)
     - name: "Guest Bath Control Station 1"
       addr: "[01:03:05]"
       area: "Guest Bath"
       buttons:
-        - name: "Toggle"
+        - name: "Button 1"
           number: 1
           led: false
-        - name: "Dim Up"
+        - name: "Button 2"
           number: 5
           led: false
-        - name: "Dim Down"
+        - name: "Button 3"
           number: 6
           led: false
