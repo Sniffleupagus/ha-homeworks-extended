@@ -73,6 +73,7 @@ class HomeworksButtonEvent(EventEntity):
     _attr_device_class = EventDeviceClass.BUTTON
     _attr_event_types = [EVENT_PRESS, EVENT_RELEASE, EVENT_HOLD, EVENT_DOUBLE_TAP]
     _attr_should_poll = False
+    _attr_icon = "mdi:gesture-tap-button"
 
     def __init__(
         self,
