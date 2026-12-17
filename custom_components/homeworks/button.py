@@ -53,8 +53,6 @@ async def async_setup_entry(
 class HomeworksButton(HomeworksEntity, ButtonEntity):
     """Homeworks Button."""
 
-    _attr_icon = "mdi:gesture-tap-button"
-
     def __init__(
         self,
         controller: Homeworks,

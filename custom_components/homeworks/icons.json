@@ -1,7 +1,30 @@
 {
+  "entity": {
+    "button": {
+      "default": "mdi:gesture-tap-button"
+    },
+    "event": {
+      "default": "mdi:gesture-tap-button"
+    },
+    "light": {
+      "default": "mdi:lightbulb"
+    },
+    "fan": {
+      "default": "mdi:fan"
+    },
+    "cover": {
+      "default": "mdi:window-shutter"
+    },
+    "switch": {
+      "default": "mdi:toggle-switch"
+    }
+  },
   "services": {
     "send_command": {
       "service": "mdi:console"
+    },
+    "import_devices": {
+      "service": "mdi:import"
     }
   }
 }

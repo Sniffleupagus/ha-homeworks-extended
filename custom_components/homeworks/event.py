@@ -1,31 +1,45 @@
-"""Support for Lutron Homeworks binary sensors."""
+"""Support for Lutron Homeworks keypad button events."""
 
-import logging
 from typing import Any, override
 
-from pyhomeworks.pyhomeworks import HW_KEYPAD_LED_CHANGED, Homeworks
+from pyhomeworks.pyhomeworks import (
+    HW_BUTTON_DOUBLE_TAP,
+    HW_BUTTON_HOLD,
+    HW_BUTTON_PRESSED,
+    HW_BUTTON_RELEASED,
+    Homeworks,
+)
 
-from homeassistant.components.binary_sensor import BinarySensorEntity
+from homeassistant.components.event import EventDeviceClass, EventEntity
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import HomeworksConfigEntry, HomeworksKeypad
+from . import HomeworksConfigEntry
 from .const import (
     CONF_ADDR,
     CONF_AREA,
     CONF_BUTTONS,
     CONF_CONTROLLER_ID,
     CONF_KEYPADS,
-    CONF_LED,
     CONF_NUMBER,
     DOMAIN,
 )
-from .entity import HomeworksEntity
+from .util import calculate_unique_id
 
-_LOGGER = logging.getLogger(__name__)
+EVENT_PRESS = "press"
+EVENT_RELEASE = "release"
+EVENT_HOLD = "hold"
+EVENT_DOUBLE_TAP = "double_tap"
+
+HW_TO_EVENT = {
+    HW_BUTTON_PRESSED: EVENT_PRESS,
+    HW_BUTTON_RELEASED: EVENT_RELEASE,
+    HW_BUTTON_HOLD: EVENT_HOLD,
+    HW_BUTTON_DOUBLE_TAP: EVENT_DOUBLE_TAP,
+}
 
 
 async def async_setup_entry(
@@ -33,18 +47,14 @@ async def async_setup_entry(
     entry: HomeworksConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up Homeworks binary sensors."""
-    data = entry.runtime_data
-    controller = data.controller
+    """Set up Homeworks button event entities."""
+    controller = entry.runtime_data.controller
     controller_id = entry.options[CONF_CONTROLLER_ID]
     entities = []
     for keypad in entry.options.get(CONF_KEYPADS, []):
         for button in keypad.get(CONF_BUTTONS, []):
-            if not button[CONF_LED]:
-                continue
-            entity = HomeworksBinarySensor(
+            entity = HomeworksButtonEvent(
                 controller,
-                data.keypads[keypad[CONF_ADDR]],
                 controller_id,
                 keypad[CONF_ADDR],
                 keypad[CONF_NAME],
@@ -56,46 +66,53 @@ async def async_setup_entry(
     async_add_entities(entities, True)
 
 
-class HomeworksBinarySensor(HomeworksEntity, BinarySensorEntity):
-    """Homeworks Binary Sensor."""
+class HomeworksButtonEvent(EventEntity):
+    """Event entity for a physical keypad button press."""
 
     _attr_has_entity_name = True
-    _attr_icon = "mdi:led-on"
+    _attr_device_class = EventDeviceClass.BUTTON
+    _attr_event_types = [EVENT_PRESS, EVENT_RELEASE, EVENT_HOLD, EVENT_DOUBLE_TAP]
+    _attr_should_poll = False
 
     def __init__(
         self,
         controller: Homeworks,
-        keypad: HomeworksKeypad,
         controller_id: str,
         addr: str,
         keypad_name: str,
         button_name: str,
-        led_number: int,
+        button_number: int,
         area: str | None = None,
     ) -> None:
-        """Create device with Addr, name, and rate."""
-        super().__init__(controller, controller_id, addr, led_number, button_name)
+        """Initialize the button event entity."""
+        self._controller = controller
+        self._controller_id = controller_id
+        self._addr = addr
+        self._idx = button_number
+        self._attr_name = button_name
+        self._attr_unique_id = calculate_unique_id(controller_id, addr, button_number)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{controller_id}.{addr}")},
             name=keypad_name,
             suggested_area=area,
         )
-        self._keypad = keypad
+        self._attr_extra_state_attributes = {"homeworks_address": self._addr}
 
     @override
     async def async_added_to_hass(self) -> None:
-        """Call when entity is added to hass."""
+        """Subscribe to dispatcher signals for this keypad address."""
         signal = f"homeworks_entity_{self._controller_id}_{self._addr}"
-        _LOGGER.debug("connecting %s", signal)
         self.async_on_remove(
             async_dispatcher_connect(self.hass, signal, self._update_callback)
         )
-        await self._keypad.request_keypad_led_states()
 
     @callback
     def _update_callback(self, msg_type: str, values: list[Any]) -> None:
-        """Process device specific messages."""
-        if msg_type != HW_KEYPAD_LED_CHANGED or len(values[1]) < self._idx:
+        """Handle button events from the Homeworks controller."""
+        event_type = HW_TO_EVENT.get(msg_type)
+        if event_type is None:
             return
-        self._attr_is_on = bool(values[1][self._idx - 1])
+        if values[1] != self._idx:
+            return
+        self._trigger_event(event_type)
         self.async_write_ha_state()

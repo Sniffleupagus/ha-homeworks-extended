@@ -9,8 +9,8 @@ import probatio
 from pyhomeworks import exceptions as hw_exceptions
 from pyhomeworks.pyhomeworks import Homeworks
 
-from homeassistant.components.binary_sensor import DOMAIN as BINARY_SENSOR_DOMAIN
 from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN
+from homeassistant.components.event import DOMAIN as EVENT_DOMAIN
 from homeassistant.components.cover import DOMAIN as COVER_DOMAIN
 from homeassistant.components.fan import DOMAIN as FAN_DOMAIN
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
@@ -484,7 +484,7 @@ async def validate_remove_button(
         if str(index) not in removed_indexes:
             items.append(item)
         button_number = keypad[CONF_BUTTONS][index][CONF_NUMBER]
-        for domain in (BINARY_SENSOR_DOMAIN, BUTTON_DOMAIN):
+        for domain in (EVENT_DOMAIN, BUTTON_DOMAIN):
             if entity_id := entity_registry.async_get_entity_id(
                 domain,
                 DOMAIN,

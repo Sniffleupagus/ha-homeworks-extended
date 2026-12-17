@@ -52,7 +52,6 @@ async def async_setup_entry(
 class HomeworksFan(HomeworksEntity, FanEntity):
     """Homeworks ceiling fan controlled via a dimmer module."""
 
-    _attr_icon = "mdi:fan"
     _attr_supported_features = (
         FanEntityFeature.SET_SPEED
         | FanEntityFeature.TURN_ON

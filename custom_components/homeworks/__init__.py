@@ -28,7 +28,6 @@ from homeassistant.const import (
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.debounce import Debouncer
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, dispatcher_send
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import slugify
@@ -39,9 +38,9 @@ from .services import async_setup_services
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [
-    Platform.BINARY_SENSOR,
     Platform.BUTTON,
     Platform.COVER,
+    Platform.EVENT,
     Platform.FAN,
     Platform.LIGHT,
     Platform.SWITCH,
@@ -51,8 +50,6 @@ EVENT_BUTTON_PRESS = "homeworks_button_press"
 EVENT_BUTTON_RELEASE = "homeworks_button_release"
 EVENT_BUTTON_HOLD = "homeworks_button_hold"
 EVENT_BUTTON_DOUBLE_TAP = "homeworks_button_double_tap"
-
-KEYPAD_LEDSTATE_POLL_COOLDOWN = 1.0
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -114,7 +111,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: HomeworksConfigEntry) ->
     for key_config in config.get(CONF_KEYPADS, []):
         addr = key_config[CONF_ADDR]
         name = key_config[CONF_NAME]
-        keypads[addr] = HomeworksKeypad(hass, controller, controller_id, addr, name)
+        keypads[addr] = HomeworksKeypad(hass, controller_id, addr, name)
 
     entry.runtime_data = HomeworksData(controller, controller_id, keypads)
 
@@ -137,34 +134,25 @@ async def update_listener(hass: HomeAssistant, entry: HomeworksConfigEntry) -> N
 
 
 class HomeworksKeypad:
-    """When you want signals instead of entities.
+    """Fires HA bus events for physical keypad button presses.
 
-    Stateless sensors such as keypads are expected to generate an event
-    instead of a sensor entity in hass.
+    Kept for backward compatibility with automations using
+    homeworks_button_press / homeworks_button_release events.
+    The event entity platform is the primary way to trigger on buttons.
     """
 
     def __init__(
         self,
         hass: HomeAssistant,
-        controller: Homeworks,
         controller_id: str,
         addr: str,
         name: str,
     ) -> None:
         """Register callback that will be used for signals."""
-        self._addr = addr
-        self._controller = controller
-        self._debouncer = Debouncer(
-            hass,
-            _LOGGER,
-            cooldown=KEYPAD_LEDSTATE_POLL_COOLDOWN,
-            immediate=False,
-            function=self._request_keypad_led_states,
-        )
         self._hass = hass
         self._name = name
         self._id = slugify(self._name)
-        signal = f"homeworks_entity_{controller_id}_{self._addr}"
+        signal = f"homeworks_entity_{controller_id}_{addr}"
         _LOGGER.debug("connecting %s", signal)
         self.unsubscribe = async_dispatcher_connect(
             self._hass, signal, self._update_callback
@@ -172,8 +160,7 @@ class HomeworksKeypad:
 
     @callback
     def _update_callback(self, msg_type: str, values: list[Any]) -> None:
-        """Fire events if button is pressed or released."""
-
+        """Fire HA bus events for button presses."""
         event_map = {
             HW_BUTTON_PRESSED: EVENT_BUTTON_PRESS,
             HW_BUTTON_RELEASED: EVENT_BUTTON_RELEASE,
@@ -185,14 +172,3 @@ class HomeworksKeypad:
             return
         data = {CONF_ID: self._id, CONF_NAME: self._name, "button": values[1]}
         self._hass.bus.async_fire(event, data)
-
-    def _request_keypad_led_states(self) -> None:
-        """Query keypad led state."""
-        self._controller._send(f"RKLS, {self._addr}")  # noqa: SLF001
-
-    async def request_keypad_led_states(self) -> None:
-        """Query keypad led state.
-
-        Debounced to not storm the controller during setup.
-        """
-        await self._debouncer.async_call()
