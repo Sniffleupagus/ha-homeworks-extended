@@ -9,46 +9,46 @@ data:
   lights:
     - name: "Master Bedroom Center Surface Light"
       addr: "[01:06:02]"
-      area: "Master Bedroom"
+      area: "Bedroom"
     - name: "Master Bedroom Entry Light"
       addr: "[01:06:03]"
-      area: "Master Bedroom"
+      area: "Bedroom"
     - name: "Master Bath Cans over Tub"
       addr: "[01:04:02]"
-      area: "Master Bath"
+      area: "Spa"
     - name: "Master Bath Cans Over Sink"
       addr: "[01:04:04]"
-      area: "Master Bath"
+      area: "Spa"
     - name: "Master Bath Sconces"
       addr: "[01:04:03]"
-      area: "Master Bath"
+      area: "Spa"
     - name: "Sun Room Exterior Lights"
       addr: "[01:05:03]"
-      area: "Sun Room"
+      area: "Sunroom"
     - name: "Sun Room Can Lights"
       addr: "[01:07:03]"
-      area: "Sun Room"
+      area: "Sunroom"
     - name: "Master Shower Shower Cans"
       addr: "[01:07:02]"
-      area: "Master Shower"
+      area: "Spa"
     - name: "Master Shower Entry Can"
       addr: "[01:04:01]"
-      area: "Master Shower"
+      area: "Spa"
     - name: "Master Shower Fan Light"
       addr: "[01:03:04]"
-      area: "Master Shower"
+      area: "Spa"
     - name: "Master Toilet Toilet Sconce"
       addr: "[01:07:01]"
-      area: "Master Toilet"
+      area: "Spa"
     - name: "Breeze Way Dn Lts 4 cans"
       addr: "[01:04:01]"
-      area: "Breeze Way"
+      area: "Hallway"
     - name: "Family Room Ext Wall Sconce"
       addr: "[01:04:05]"
-      area: "Family Room"
+      area: "Den"
     - name: "Family Room Ext Floods"
       addr: "[01:04:03]"
-      area: "Family Room"
+      area: "Den"
     - name: "Office 6 Cans"
       addr: "[01:08:01]"
       area: "Office"
@@ -60,19 +60,19 @@ data:
       area: "Kitchen"
     - name: "Media Room 1 Nook Cans"
       addr: "[01:03:02]"
-      area: "Media Room 1"
+      area: "Rec Room"
     - name: "Media Room 1 Center Cans"
       addr: "[01:06:01]"
-      area: "Media Room 1"
+      area: "Rec Room"
     - name: "Media Room 1 Outer Cans"
       addr: "[01:03:03]"
-      area: "Media Room 1"
+      area: "Rec Room"
     - name: "Media Room 1 Stairs Cans"
       addr: "[01:03:01]"
-      area: "Media Room 1"
+      area: "Rec Room"
     - name: "Media Room 1 Pendants"
       addr: "[01:05:04]"
-      area: "Media Room 1"
+      area: "Rec Room"
     - name: "Office Toilet Light in Fan"
       addr: "[01:08:02]"
       area: "Office Toilet"
@@ -81,10 +81,10 @@ data:
       area: "Hallway"
     - name: "Guest Bedroom 1 Downlight 1"
       addr: "[01:03:02]"
-      area: "Guest Bedroom 1"
+      area: "Guest room"
     - name: "Guest Bedroom 2 Downlight 1"
       addr: "[01:03:04]"
-      area: "Guest Bedroom 2"
+      area: "Guest room"
     - name: "Foyer Downlight 1"
       addr: "[01:02:08]"
       area: "Foyer"
@@ -105,10 +105,10 @@ data:
       area: "Kitchen"
     - name: "Family Room Walkway Cans"
       addr: "[01:04:02]"
-      area: "Family Room"
+      area: "Den"
     - name: "Family Room Center Cans"
       addr: "[01:04:06]"
-      area: "Family Room"
+      area: "Den"
     - name: "Hallway Top of Stairs"
       addr: "[01:03:03]"
       area: "Hallway"
@@ -117,13 +117,13 @@ data:
       area: "Foyer"
     - name: "Dining Room Downlight 1"
       addr: "[01:04:08]"
-      area: "Dining Room"
+      area: "Dining room"
     - name: "Master Bath Center Cans"
       addr: "[01:06:04]"
-      area: "Master Bath"
+      area: "Spa"
     - name: "Family Room Fireplace Cans"
       addr: "[01:04:07]"
-      area: "Family Room"
+      area: "Den"
     - name: "Office Entry"
       addr: "[01:05:01]"
       area: "Office"
@@ -136,7 +136,7 @@ data:
   keypads:
     - name: "Master Bedroom In Main Room"
       addr: "[01:06:12]"
-      area: "Master Bedroom"
+      area: "Bedroom"
       buttons:
         - name: "Button 1"
           number: 1
@@ -161,7 +161,7 @@ data:
           led: true
     - name: "Master Shower Keypad 1"
       addr: "[01:06:01]"
-      area: "Master Shower"
+      area: "Spa"
       buttons:
         - name: "Button 1"
           number: 1
@@ -186,7 +186,7 @@ data:
           led: true
     - name: "Master Shower Keypad 2"
       addr: "[01:06:02]"
-      area: "Master Shower"
+      area: "Spa"
       buttons:
         - name: "Button 1"
           number: 2
@@ -199,7 +199,7 @@ data:
           led: true
     - name: "Master Toilet Keypad 1"
       addr: "[01:06:03]"
-      area: "Master Toilet"
+      area: "Spa"
       buttons:
         - name: "Button 1"
           number: 2
@@ -212,7 +212,7 @@ data:
           led: true
     - name: "Master Toilet Keypad 2"
       addr: "[01:06:04]"
-      area: "Master Toilet"
+      area: "Spa"
       buttons:
         - name: "Button 1"
           number: 4
@@ -269,7 +269,7 @@ data:
           led: true
     - name: "Master Bath Keypad"
       addr: "[01:06:05]"
-      area: "Master Bath"
+      area: "Spa"
       buttons:
         - name: "Button 1"
           number: 1
@@ -294,7 +294,7 @@ data:
           led: true
     - name: "Sun Room Keypad 1"
       addr: "[01:06:19]"
-      area: "Sun Room"
+      area: "Sunroom"
       buttons:
         - name: "Button 1"
           number: 1
@@ -350,7 +350,7 @@ data:
           led: true
     - name: "Master Bedroom By Entry"
       addr: "[01:06:10]"
-      area: "Master Bedroom"
+      area: "Bedroom"
       buttons:
         - name: "Button 1"
           number: 1
@@ -366,7 +366,7 @@ data:
           led: true
     - name: "Sun Room Keypad 2"
       addr: "[01:06:06]"
-      area: "Sun Room"
+      area: "Sunroom"
       buttons:
         - name: "Button 1"
           number: 2
@@ -379,7 +379,7 @@ data:
           led: true
     - name: "Sun Room By Skylights"
       addr: "[01:06:09]"
-      area: "Sun Room"
+      area: "Sunroom"
       buttons:
         - name: "Button 1"
           number: 1
@@ -461,7 +461,7 @@ data:
           led: true
     - name: "Breeze Way Btm of Stairs"
       addr: "[01:06:18]"
-      area: "Breeze Way"
+      area: "Hallway"
       buttons:
         - name: "Button 1"
           number: 1
@@ -669,7 +669,7 @@ data:
           led: true
     - name: "Media Room 1 Shade Control"
       addr: "[01:06:11]"
-      area: "Media Room 1"
+      area: "Rec Room"
     - name: "Office Toilet Keypad 2"
       addr: "[01:06:17]"
       area: "Office Toilet"
@@ -698,7 +698,7 @@ data:
           led: false
     - name: "Family Room At Double Doors 1"
       addr: "[01:04:03]"
-      area: "Family Room"
+      area: "Den"
       buttons:
         - name: "Button 1"
           number: 1
@@ -711,7 +711,7 @@ data:
           led: false
     - name: "Family Room At Breeze Way Entr 1"
       addr: "[01:04:01]"
-      area: "Family Room"
+      area: "Den"
       buttons:
         - name: "Button 1"
           number: 1
@@ -724,7 +724,7 @@ data:
           led: false
     - name: "Family Room At Breeze Way Entr 2"
       addr: "[01:04:02]"
-      area: "Family Room"
+      area: "Den"
       buttons:
         - name: "Button 1"
           number: 1
@@ -763,7 +763,7 @@ data:
           led: false
     - name: "Guest Bedroom 1 Control Station 1"
       addr: "[01:03:02]"
-      area: "Guest Bedroom 1"
+      area: "Guest room"
       buttons:
         - name: "Button 1"
           number: 1
@@ -776,7 +776,7 @@ data:
           led: false
     - name: "Guest Bedroom 2 Control Station 1"
       addr: "[01:03:04]"
-      area: "Guest Bedroom 2"
+      area: "Guest room"
       buttons:
         - name: "Button 1"
           number: 1
@@ -841,7 +841,7 @@ data:
           led: false
     - name: "Family Room Entry from Foyer"
       addr: "[01:04:06]"
-      area: "Family Room"
+      area: "Den"
       buttons:
         - name: "Button 1"
           number: 1
@@ -867,7 +867,7 @@ data:
           led: false
     - name: "Family Room At Double Doors 2"
       addr: "[01:04:05]"
-      area: "Family Room"
+      area: "Den"
       buttons:
         - name: "Button 1"
           number: 1
@@ -893,7 +893,7 @@ data:
           led: false
     - name: "Family Room By TV Center"
       addr: "[01:04:07]"
-      area: "Family Room"
+      area: "Den"
       buttons:
         - name: "Button 1"
           number: 1
@@ -906,7 +906,7 @@ data:
           led: false
     - name: "Dining Room Control Station 1"
       addr: "[01:04:08]"
-      area: "Dining Room"
+      area: "Dining room"
       buttons:
         - name: "Button 1"
           number: 1
