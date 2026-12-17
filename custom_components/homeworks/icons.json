@@ -1,8 +1,5 @@
 {
   "entity": {
-    "button": {
-      "default": "mdi:gesture-tap-button"
-    },
     "event": {
       "default": "mdi:gesture-tap-button"
     },
