@@ -28,6 +28,7 @@ from homeassistant.const import (
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.device_registry import DeviceEntry as dr_DeviceEntry
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, dispatcher_send
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import slugify
@@ -125,6 +126,15 @@ async def async_unload_entry(hass: HomeAssistant, entry: HomeworksConfigEntry) -
         keypad.unsubscribe()
 
     await hass.async_add_executor_job(entry.runtime_data.controller.stop)
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant,
+    entry: HomeworksConfigEntry,
+    device_entry: dr_DeviceEntry,
+) -> bool:
+    """Allow removal of orphaned devices."""
+    return True
 
 
 async def update_listener(hass: HomeAssistant, entry: HomeworksConfigEntry) -> None:

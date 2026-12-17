@@ -1,945 +1,545 @@
-# Complete device import from Lutron Homeworks database
-# HomworksRes-01aug2022.mdb
-#
+# 42 lights, 4 fans, 34 keypads, 131 buttons
 # Developer Tools > Services (Actions)
 # Switch to YAML mode, paste this entire file, click Call Service.
 
 service: homeworks.import_devices
 data:
   lights:
-    - name: "Master Bedroom Center Surface Light"
-      addr: "[01:06:02]"
-      area: "Bedroom"
-    - name: "Master Bedroom Entry Light"
-      addr: "[01:06:03]"
-      area: "Bedroom"
-    - name: "Master Bath Cans over Tub"
-      addr: "[01:04:02]"
-      area: "Spa"
-    - name: "Master Bath Cans Over Sink"
-      addr: "[01:04:04]"
-      area: "Spa"
-    - name: "Master Bath Sconces"
-      addr: "[01:04:03]"
-      area: "Spa"
-    - name: "Sun Room Exterior Lights"
-      addr: "[01:05:03]"
-      area: "Sunroom"
-    - name: "Sun Room Can Lights"
-      addr: "[01:07:03]"
-      area: "Sunroom"
-    - name: "Master Shower Shower Cans"
-      addr: "[01:07:02]"
-      area: "Spa"
-    - name: "Master Shower Entry Can"
-      addr: "[01:04:01]"
-      area: "Spa"
-    - name: "Master Shower Fan Light"
-      addr: "[01:03:04]"
-      area: "Spa"
-    - name: "Master Toilet Toilet Sconce"
-      addr: "[01:07:01]"
-      area: "Spa"
-    - name: "Breeze Way Dn Lts 4 cans"
-      addr: "[01:04:01]"
-      area: "Hallway"
-    - name: "Family Room Ext Wall Sconce"
-      addr: "[01:04:05]"
+    - name: "Ceiling Inner"
+      addr: "[01:01:00:06:01]"
+      area: "Rec Room"
+    - name: "Pendant"
+      addr: "[01:01:00:05:04]"
+      area: "Rec Room"
+    - name: "Stairs"
+      addr: "[01:01:00:03:01]"
+      area: "Rec Room"
+    - name: "Nook"
+      addr: "[01:01:00:03:02]"
+      area: "Rec Room"
+    - name: "Ceiling"
+      addr: "[01:01:00:03:03]"
+      area: "Rec Room"
+    - name: "Den Cans"
+      addr: "[01:04:01:04:06]"
       area: "Den"
-    - name: "Family Room Ext Floods"
-      addr: "[01:04:03]"
+    - name: "Fireplace"
+      addr: "[01:04:01:04:07]"
       area: "Den"
-    - name: "Office 6 Cans"
-      addr: "[01:08:01]"
-      area: "Office"
-    - name: "Office 4 Cans"
-      addr: "[01:05:02]"
-      area: "Office"
-    - name: "Kitchen Ext 3 cans"
-      addr: "[01:02:04]"
-      area: "Kitchen"
-    - name: "Media Room 1 Nook Cans"
-      addr: "[01:03:02]"
-      area: "Rec Room"
-    - name: "Media Room 1 Center Cans"
-      addr: "[01:06:01]"
-      area: "Rec Room"
-    - name: "Media Room 1 Outer Cans"
-      addr: "[01:03:03]"
-      area: "Rec Room"
-    - name: "Media Room 1 Stairs Cans"
-      addr: "[01:03:01]"
-      area: "Rec Room"
-    - name: "Media Room 1 Pendants"
-      addr: "[01:05:04]"
-      area: "Rec Room"
-    - name: "Office Toilet Light in Fan"
-      addr: "[01:08:02]"
-      area: "Office Toilet"
-    - name: "Hallway Master Bed Hall"
-      addr: "[01:03:01]"
-      area: "Hallway"
-    - name: "Guest Bedroom 1 Downlight 1"
-      addr: "[01:03:02]"
-      area: "Guest room"
-    - name: "Guest Bedroom 2 Downlight 1"
-      addr: "[01:03:04]"
-      area: "Guest room"
-    - name: "Foyer Downlight 1"
-      addr: "[01:02:08]"
+    - name: "Walkway"
+      addr: "[01:04:01:04:02]"
+      area: "Den"
+    - name: "Dining"
+      addr: "[01:04:01:04:08]"
+      area: "Dining Room"
+    - name: "Front door"
+      addr: "[01:04:01:02:07]"
       area: "Foyer"
-    - name: "Kitchen Single Pendant"
-      addr: "[01:02:05]"
-      area: "Kitchen"
-    - name: "Kitchen 5 Can Dn Lts"
-      addr: "[01:02:01]"
-      area: "Kitchen"
-    - name: "Kitchen Over Sink"
-      addr: "[01:02:03]"
-      area: "Kitchen"
-    - name: "Kitchen China Cabinet"
-      addr: "[01:02:06]"
-      area: "Kitchen"
-    - name: "Kitchen Under Cabinet"
-      addr: "[01:02:02]"
-      area: "Kitchen"
-    - name: "Family Room Walkway Cans"
-      addr: "[01:04:02]"
-      area: "Den"
-    - name: "Family Room Center Cans"
-      addr: "[01:04:06]"
-      area: "Den"
-    - name: "Hallway Top of Stairs"
-      addr: "[01:03:03]"
-      area: "Hallway"
-    - name: "Foyer Outside Can"
-      addr: "[01:02:07]"
+    - name: "Foyer"
+      addr: "[01:04:01:02:08]"
       area: "Foyer"
-    - name: "Dining Room Downlight 1"
-      addr: "[01:04:08]"
-      area: "Dining room"
-    - name: "Master Bath Center Cans"
-      addr: "[01:06:04]"
-      area: "Spa"
-    - name: "Family Room Fireplace Cans"
-      addr: "[01:04:07]"
-      area: "Den"
+    - name: "Office Outer"
+      addr: "[01:01:00:08:01]"
+      area: "Office"
     - name: "Office Entry"
-      addr: "[01:05:01]"
+      addr: "[01:01:00:05:01]"
       area: "Office"
-    - name: "Office Toilet Sconces"
-      addr: "[01:07:04]"
-      area: "Office Toilet"
-    - name: "Guest Bath Downlight 1"
-      addr: "[01:03:05]"
-      area: "Guest Bath"
-  keypads:
-    - name: "Master Bedroom In Main Room"
-      addr: "[01:06:12]"
+    - name: "Office Center"
+      addr: "[01:01:00:05:02]"
+      area: "Office"
+    - name: "Office Bath"
+      addr: "[01:01:00:08:02]"
+      area: "Office"
+    - name: "Office Sconce"
+      addr: "[01:01:00:07:04]"
+      area: "Office"
+    - name: "Guest bath"
+      addr: "[01:04:01:03:05]"
+      area: "Guest room"
+    - name: "Guest bed"
+      addr: "[01:04:01:03:02]"
+      area: "Guest room"
+    - name: "Guest extra"
+      addr: "[01:04:01:03:04]"
+      area: "Guest room"
+    - name: "Master Hall"
+      addr: "[01:04:01:03:01]"
+      area: "Hallway"
+    - name: "Top of Stairs"
+      addr: "[01:04:01:03:03]"
+      area: "Hallway"
+    - name: "Master Lights"
+      addr: "[01:01:00:06:02]"
       area: "Bedroom"
+    - name: "Master Entry"
+      addr: "[01:01:00:06:03]"
+      area: "Bedroom"
+    - name: "Bath cans"
+      addr: "[01:01:00:06:04]"
+      area: "Spa"
+    - name: "Towels"
+      addr: "[01:01:00:03:04]"
+      area: "Spa"
+    - name: "Toilet Sconce"
+      addr: "[01:01:00:07:01]"
+      area: "Spa"
+    - name: "Shower"
+      addr: "[01:01:00:07:02]"
+      area: "Spa"
+    - name: "Sunroom"
+      addr: "[01:01:00:07:03]"
+      area: "Sunroom"
+    - name: "Shower entry"
+      addr: "[01:01:00:04:01]"
+      area: "Spa"
+    - name: "Bath tub"
+      addr: "[01:01:00:04:02]"
+      area: "Spa"
+    - name: "Bath sconce"
+      addr: "[01:01:00:04:03]"
+      area: "Spa"
+    - name: "Over sink"
+      addr: "[01:01:00:04:04]"
+      area: "Spa"
+    - name: "China"
+      addr: "[01:04:01:02:06]"
+      area: "Kitchen"
+    - name: "Seats"
+      addr: "[01:04:01:02:05]"
+      area: "Kitchen"
+    - name: "Outside"
+      addr: "[01:04:01:02:04]"
+      area: "Kitchen"
+    - name: "Sink"
+      addr: "[01:04:01:02:03]"
+      area: "Kitchen"
+    - name: "Cabinet"
+      addr: "[01:04:01:02:02]"
+      area: "Kitchen"
+    - name: "Kitchen"
+      addr: "[01:04:01:02:01]"
+      area: "Kitchen"
+    - name: "Floods"
+      addr: "[01:04:01:04:03]"
+      area: "Backyard"
+    - name: "Balcony"
+      addr: "[01:01:00:05:03]"
+      area: "Backyard"
+    - name: "Sconce"
+      addr: "[01:04:01:04:05]"
+      area: "Backyard"
+    - name: "Garage Hall"
+      addr: "[01:04:01:04:01]"
+      area: "Hallway"
+  fans:
+    - name: "Office Toilet Fan"
+      addr: "[01:01:00:01:04]"
+      area: "Office"
+    - name: "Toilet Fan"
+      addr: "[01:01:00:01:01]"
+      area: "Spa"
+    - name: "Shower Fan"
+      addr: "[01:01:00:01:02]"
+      area: "Spa"
+    - name: "Ceiling Fan"
+      addr: "[01:01:00:01:03]"
+      area: "Bedroom"
+  keypads:
+    - name: "BottomOfStairs"
+      addr: "[01:06:18]"
+      area: "Rec Room"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
           number: 2
-          led: true
         - name: "Button 3"
           number: 3
-          led: true
         - name: "Button 4"
           number: 4
-          led: true
         - name: "Button 5"
+          number: 6
+        - name: "Button 6"
+          number: 23
+        - name: "Button 7"
+          number: 24
+    - name: "East"
+      addr: "[01:04:01:04:02]"
+      area: "Den"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
           number: 5
-          led: true
-        - name: "Button 6"
-          number: 23
-          led: true
-        - name: "Button 7"
-          number: 24
-          led: true
-    - name: "Master Shower Keypad 1"
-      addr: "[01:06:01]"
-      area: "Spa"
+        - name: "Button 3"
+          number: 6
+    - name: "MidRoom"
+      addr: "[01:04:01:04:06]"
+      area: "Den"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
-          number: 6
-          led: true
-        - name: "Button 6"
-          number: 23
-          led: true
-        - name: "Button 7"
-          number: 24
-          led: true
-    - name: "Master Shower Keypad 2"
-      addr: "[01:06:02]"
-      area: "Spa"
-      buttons:
-        - name: "Button 1"
-          number: 2
-          led: true
-        - name: "Button 2"
-          number: 4
-          led: true
+          number: 5
         - name: "Button 3"
           number: 6
-          led: true
-    - name: "Master Toilet Keypad 1"
-      addr: "[01:06:03]"
-      area: "Spa"
+    - name: "ByTV"
+      addr: "[01:04:01:04:07]"
+      area: "Den"
       buttons:
         - name: "Button 1"
-          number: 2
-          led: true
+          number: 1
         - name: "Button 2"
-          number: 4
-          led: true
+          number: 5
         - name: "Button 3"
           number: 6
-          led: true
-    - name: "Master Toilet Keypad 2"
-      addr: "[01:06:04]"
-      area: "Spa"
+    - name: "ToSconce"
+      addr: "[01:04:01:04:05]"
+      area: "Den"
       buttons:
         - name: "Button 1"
-          number: 4
-          led: true
-    - name: "Office Keypad"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "ToFloods"
+      addr: "[01:04:01:04:03]"
+      area: "Den"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Dining SW"
+      addr: "[01:04:01:04:08]"
+      area: "Dining Room"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Frontdoor SW"
+      addr: "[01:04:01:02:07]"
+      area: "Foyer"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Foyer SW"
+      addr: "[01:04:01:02:08]"
+      area: "Foyer"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Office By Door"
       addr: "[01:06:16]"
       area: "Office"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
           number: 2
-          led: true
         - name: "Button 3"
           number: 3
-          led: true
         - name: "Button 4"
           number: 4
-          led: true
         - name: "Button 5"
           number: 6
-          led: true
         - name: "Button 6"
           number: 23
-          led: true
         - name: "Button 7"
           number: 24
-          led: true
-    - name: "Office Toilet Keypad 1"
+    - name: "Office Bath L"
       addr: "[01:06:15]"
-      area: "Office Toilet"
+      area: "Office"
       buttons:
         - name: "Button 1"
-          number: 1
-          led: true
-        - name: "Button 2"
           number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
+        - name: "Button 2"
           number: 4
-          led: true
-        - name: "Button 5"
+        - name: "Button 3"
           number: 6
-          led: true
-        - name: "Button 6"
-          number: 23
-          led: true
-        - name: "Button 7"
-          number: 24
-          led: true
-    - name: "Master Bath Keypad"
-      addr: "[01:06:05]"
-      area: "Spa"
+    - name: "Office Bath R"
+      addr: "[01:06:17]"
+      area: "Office"
       buttons:
         - name: "Button 1"
-          number: 1
-          led: true
-        - name: "Button 2"
           number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
+        - name: "Button 2"
           number: 4
-          led: true
-        - name: "Button 5"
+        - name: "Button 3"
           number: 6
-          led: true
-        - name: "Button 6"
-          number: 23
-          led: true
-        - name: "Button 7"
-          number: 24
-          led: true
-    - name: "Sun Room Keypad 1"
-      addr: "[01:06:19]"
-      area: "Sunroom"
+    - name: "Guest bed SW"
+      addr: "[01:04:01:03:02]"
+      area: "Guest room"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
           number: 5
-          led: true
-        - name: "Button 6"
+        - name: "Button 3"
           number: 6
-          led: true
-        - name: "Button 7"
-          number: 23
-          led: true
-        - name: "Button 8"
-          number: 24
-          led: true
-    - name: "Foyer Whole House"
-      addr: "[01:06:13]"
-      area: "Foyer"
+    - name: "Guest extra SW"
+      addr: "[01:04:01:03:04]"
+      area: "Guest room"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
           number: 5
-          led: true
-        - name: "Button 6"
+        - name: "Button 3"
           number: 6
-          led: true
-        - name: "Button 7"
-          number: 23
-          led: true
-        - name: "Button 8"
-          number: 24
-          led: true
-    - name: "Master Bedroom By Entry"
+    - name: "Guest bath SW"
+      addr: "[01:04:01:03:05]"
+      area: "Guest room"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Master Hall SW"
+      addr: "[01:04:01:03:01]"
+      area: "Hallway"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Top of Stairs SW"
+      addr: "[01:04:01:03:03]"
+      area: "Hallway"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Master Entry 4"
       addr: "[01:06:10]"
       area: "Bedroom"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
           number: 3
-          led: true
         - name: "Button 3"
           number: 5
-          led: true
         - name: "Button 4"
           number: 7
-          led: true
-    - name: "Sun Room Keypad 2"
-      addr: "[01:06:06]"
+    - name: "Master Main Room"
+      addr: "[01:06:12]"
+      area: "Bedroom"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 2
+        - name: "Button 3"
+          number: 3
+        - name: "Button 4"
+          number: 4
+        - name: "Button 5"
+          number: 6
+        - name: "Button 6"
+          number: 23
+        - name: "Button 7"
+          number: 24
+    - name: "Master Sunroom 1"
+      addr: "[01:06:19]"
       area: "Sunroom"
       buttons:
         - name: "Button 1"
-          number: 2
-          led: true
+          number: 1
         - name: "Button 2"
-          number: 4
-          led: true
+          number: 2
         - name: "Button 3"
+          number: 3
+        - name: "Button 4"
+          number: 4
+        - name: "Button 5"
+          number: 5
+        - name: "Button 6"
           number: 6
-          led: true
-    - name: "Sun Room By Skylights"
+        - name: "Button 7"
+          number: 23
+        - name: "Button 8"
+          number: 24
+    - name: "Master Sunroom 2"
       addr: "[01:06:09]"
       area: "Sunroom"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
           number: 2
-          led: true
         - name: "Button 3"
           number: 3
-          led: true
         - name: "Button 4"
           number: 4
-          led: true
         - name: "Button 5"
           number: 5
-          led: true
         - name: "Button 6"
           number: 6
-          led: true
         - name: "Button 7"
           number: 23
-          led: true
         - name: "Button 8"
           number: 24
-          led: true
-    - name: "Phantom Control media room lights"
-      addr: "[01:06:20]"
+    - name: "Master Sunroom 3"
+      addr: "[01:06:06]"
+      area: "Sunroom"
+      buttons:
+        - name: "Button 1"
+          number: 2
+        - name: "Button 2"
+          number: 4
+        - name: "Button 3"
+          number: 6
+    - name: "Master Bath Entry"
+      addr: "[01:06:05]"
+      area: "Spa"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
         - name: "Button 2"
           number: 2
-          led: true
         - name: "Button 3"
           number: 3
-          led: true
         - name: "Button 4"
           number: 4
-          led: true
         - name: "Button 5"
-          number: 5
-          led: true
-        - name: "Button 6"
           number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "Button 9"
-          number: 9
-          led: true
-        - name: "Button 10"
-          number: 10
-          led: true
-        - name: "Button 11"
-          number: 11
-          led: true
-        - name: "Button 12"
-          number: 12
-          led: true
-        - name: "Button 13"
-          number: 13
-          led: true
-        - name: "Button 14"
-          number: 14
-          led: true
-        - name: "Button 15"
-          number: 15
-          led: true
-        - name: "Button 16"
+        - name: "Button 6"
           number: 23
-          led: true
-        - name: "Button 17"
+        - name: "Button 7"
           number: 24
-          led: true
-    - name: "Breeze Way Btm of Stairs"
-      addr: "[01:06:18]"
+    - name: "Master Toilet Light"
+      addr: "[01:06:04]"
+      area: "Spa"
+      buttons:
+        - name: "Button 1"
+          number: 4
+    - name: "Master Toilet Fan"
+      addr: "[01:06:03]"
+      area: "Spa"
+      buttons:
+        - name: "Button 1"
+          number: 2
+        - name: "Button 2"
+          number: 4
+        - name: "Button 3"
+          number: 6
+    - name: "Master Shower Fan"
+      addr: "[01:06:02]"
+      area: "Spa"
+      buttons:
+        - name: "Button 1"
+          number: 2
+        - name: "Button 2"
+          number: 4
+        - name: "Button 3"
+          number: 6
+    - name: "Master Shower Lights"
+      addr: "[01:06:01]"
+      area: "Spa"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 2
+        - name: "Button 3"
+          number: 3
+        - name: "Button 4"
+          number: 4
+        - name: "Button 5"
+          number: 6
+        - name: "Button 6"
+          number: 23
+        - name: "Button 7"
+          number: 24
+    - name: "Kitchen Main"
+      addr: "[01:04:01:02:01]"
+      area: "Kitchen"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Kitchen cab"
+      addr: "[01:04:01:02:02]"
+      area: "Kitchen"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Kitchen sink"
+      addr: "[01:04:01:02:03]"
+      area: "Kitchen"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Kitchen out"
+      addr: "[01:04:01:02:04]"
+      area: "Kitchen"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Kitchen seat"
+      addr: "[01:04:01:02:05]"
+      area: "Kitchen"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Kitchen china"
+      addr: "[01:04:01:02:06]"
+      area: "Kitchen"
+      buttons:
+        - name: "Button 1"
+          number: 1
+        - name: "Button 2"
+          number: 5
+        - name: "Button 3"
+          number: 6
+    - name: "Garage Hall KP"
+      addr: "[01:04:01:04:01]"
       area: "Hallway"
       buttons:
         - name: "Button 1"
           number: 1
-          led: true
-        - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 20
-          led: true
-        - name: "Button 7"
-          number: 23
-          led: true
-        - name: "Button 8"
-          number: 24
-          led: true
-    - name: "Phantom Control skylights"
-      addr: "[01:06:21]"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: true
-        - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "Button 9"
-          number: 9
-          led: true
-        - name: "Button 10"
-          number: 10
-          led: true
-        - name: "Button 11"
-          number: 11
-          led: true
-        - name: "Button 12"
-          number: 12
-          led: true
-    - name: "Phantom Control skylights 2"
-      addr: "[01:06:22]"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: true
-        - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "Button 9"
-          number: 9
-          led: true
-        - name: "Button 10"
-          number: 10
-          led: true
-        - name: "Button 11"
-          number: 11
-          led: true
-        - name: "Button 12"
-          number: 12
-          led: true
-        - name: "Button 13"
-          number: 13
-          led: true
-        - name: "Button 14"
-          number: 14
-          led: true
-        - name: "Button 15"
-          number: 15
-          led: true
-    - name: "Phantom Control skylight stop"
-      addr: "[01:06:23]"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: true
-        - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "Button 9"
-          number: 9
-          led: true
-        - name: "Button 10"
-          number: 10
-          led: true
-        - name: "Button 11"
-          number: 11
-          led: true
-        - name: "Button 12"
-          number: 12
-          led: true
-    - name: "Phantom Control Keypad"
-      addr: "[01:06:24]"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: true
-        - name: "Button 2"
-          number: 2
-          led: true
-        - name: "Button 3"
-          number: 3
-          led: true
-        - name: "Button 4"
-          number: 4
-          led: true
-        - name: "Button 5"
-          number: 5
-          led: true
-        - name: "Button 6"
-          number: 6
-          led: true
-        - name: "Button 7"
-          number: 7
-          led: true
-        - name: "Button 8"
-          number: 8
-          led: true
-        - name: "Button 9"
-          number: 9
-          led: true
-        - name: "Button 10"
-          number: 10
-          led: true
-        - name: "Button 11"
-          number: 11
-          led: true
-        - name: "Button 12"
-          number: 12
-          led: true
-        - name: "Button 13"
-          number: 13
-          led: true
-        - name: "Button 14"
-          number: 14
-          led: true
-        - name: "Button 15"
-          number: 15
-          led: true
-        - name: "Button 16"
-          number: 23
-          led: true
-        - name: "Button 17"
-          number: 24
-          led: true
-    - name: "Media Room 1 Shade Control"
-      addr: "[01:06:11]"
-      area: "Rec Room"
-    - name: "Office Toilet Keypad 2"
-      addr: "[01:06:17]"
-      area: "Office Toilet"
-      buttons:
-        - name: "Button 1"
-          number: 2
-          led: true
-        - name: "Button 2"
-          number: 4
-          led: true
-        - name: "Button 3"
-          number: 6
-          led: true
-    - name: "Kitchen By Sink Dn Lts"
-      addr: "[01:02:03]"
-      area: "Kitchen"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
         - name: "Button 2"
           number: 5
-          led: false
         - name: "Button 3"
           number: 6
-          led: false
-    - name: "Family Room At Double Doors 1"
-      addr: "[01:04:03]"
-      area: "Den"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Family Room At Breeze Way Entr 1"
-      addr: "[01:04:01]"
-      area: "Den"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Family Room At Breeze Way Entr 2"
-      addr: "[01:04:02]"
-      area: "Den"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Kitchen China Cabinet Lts"
-      addr: "[01:02:06]"
-      area: "Kitchen"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Kitchen Under Cabinet"
-      addr: "[01:02:02]"
-      area: "Kitchen"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Guest Bedroom 1 Control Station 1"
-      addr: "[01:03:02]"
-      area: "Guest room"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Guest Bedroom 2 Control Station 1"
-      addr: "[01:03:04]"
-      area: "Guest room"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Kitchen Side Door Entry 1"
-      addr: "[01:02:01]"
-      area: "Kitchen"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Kitchen Single Pendant"
-      addr: "[01:02:05]"
-      area: "Kitchen"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Foyer Entry Lts Control 1"
-      addr: "[01:02:07]"
-      area: "Foyer"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Foyer Entry Lts Control 2"
-      addr: "[01:02:08]"
-      area: "Foyer"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Family Room Entry from Foyer"
-      addr: "[01:04:06]"
-      area: "Den"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Kitchen Side Door Entry 2"
-      addr: "[01:02:04]"
-      area: "Kitchen"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Family Room At Double Doors 2"
-      addr: "[01:04:05]"
-      area: "Den"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Hallway Top of Stairs"
-      addr: "[01:03:03]"
-      area: "Hallway"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Family Room By TV Center"
-      addr: "[01:04:07]"
-      area: "Den"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Dining Room Control Station 1"
-      addr: "[01:04:08]"
-      area: "Dining room"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Hallway Master Bed"
-      addr: "[01:03:01]"
-      area: "Hallway"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
-    - name: "Guest Bath Control Station 1"
-      addr: "[01:03:05]"
-      area: "Guest Bath"
-      buttons:
-        - name: "Button 1"
-          number: 1
-          led: false
-        - name: "Button 2"
-          number: 5
-          led: false
-        - name: "Button 3"
-          number: 6
-          led: false
