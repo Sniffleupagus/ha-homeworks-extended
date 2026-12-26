@@ -1,4 +1,4 @@
-# 42 lights, 4 fans, 34 keypads, 131 buttons
+# 42 lights, 1 cover, 11 cco_covers, 4 fans, 34 keypads, 131 buttons
 # Developer Tools > Services (Actions)
 # Switch to YAML mode, paste this entire file, click Call Service.
 
@@ -131,6 +131,77 @@ data:
     - name: "Garage Hall"
       addr: "[01:04:01:04:01]"
       area: "Hallway"
+  covers:
+    - name: "Blackout"
+      addr: "[01:06:11]"
+      area: "Rec Room"
+  cco_covers:
+    - name: "Skylight"
+      addr: "[01:06:30]"
+      open_relay: 2
+      close_relay: 1
+      pulse_width: 2
+      area: "Rec Room"
+    - name: "Sheer Skylight"
+      addr: "[01:06:30]"
+      open_relay: 6
+      close_relay: 5
+      pulse_width: 2
+      area: "Rec Room"
+    - name: "Black Skylight"
+      addr: "[01:06:30]"
+      open_relay: 4
+      close_relay: 3
+      pulse_width: 2
+      area: "Rec Room"
+    - name: "Skylight Bath"
+      addr: "[01:06:29]"
+      open_relay: 2
+      close_relay: 1
+      pulse_width: 2
+      area: "Spa"
+    - name: "Skylight Top"
+      addr: "[01:06:30]"
+      open_relay: 8
+      close_relay: 7
+      pulse_width: 2
+      area: "Sunroom"
+    - name: "Skylight Bottom"
+      addr: "[01:06:31]"
+      open_relay: 6
+      close_relay: 5
+      pulse_width: 2
+      area: "Sunroom"
+    - name: "Blackout Top"
+      addr: "[01:06:31]"
+      open_relay: 2
+      close_relay: 1
+      pulse_width: 2
+      area: "Sunroom"
+    - name: "Blackout Bottom"
+      addr: "[01:06:31]"
+      open_relay: 8
+      close_relay: 7
+      pulse_width: 2
+      area: "Sunroom"
+    - name: "Shade Bath"
+      addr: "[01:06:29]"
+      open_relay: 6
+      close_relay: 5
+      pulse_width: 2
+      area: "Spa"
+    - name: "Shade Top"
+      addr: "[01:06:31]"
+      open_relay: 4
+      close_relay: 3
+      pulse_width: 2
+      area: "Sunroom"
+    - name: "Shade Bottom"
+      addr: "[01:06:29]"
+      open_relay: 7
+      close_relay: 8
+      pulse_width: 2
+      area: "Spa"
   fans:
     - name: "Office Toilet Fan"
       addr: "[01:01:00:01:04]"

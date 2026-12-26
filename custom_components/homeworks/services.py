@@ -13,12 +13,16 @@ from homeassistant.exceptions import ServiceValidationError
 from .const import (
     CONF_ADDR,
     CONF_BUTTONS,
+    CONF_CCO_COVERS,
+    CONF_CLOSE_RELAY,
     CONF_CONTROLLER_ID,
     CONF_COVERS,
     CONF_DIMMERS,
     CONF_FANS,
     CONF_KEYPADS,
     CONF_NUMBER,
+    CONF_OPEN_RELAY,
+    CONF_PULSE_WIDTH,
     CONF_RATE,
     CONF_SWITCHES,
     DOMAIN,
@@ -68,6 +72,16 @@ SERVICE_IMPORT_DEVICES_SCHEMA = probatio.Schema(
             {
                 probatio.Required("name"): str,
                 probatio.Required("addr"): str,
+                probatio.Optional("area"): str,
+            }
+        ],
+        probatio.Optional("cco_covers", default=list): [
+            {
+                probatio.Required("name"): str,
+                probatio.Required("addr"): str,
+                probatio.Required("open_relay"): int,
+                probatio.Required("close_relay"): int,
+                probatio.Optional("pulse_width", default=2): int,
                 probatio.Optional("area"): str,
             }
         ],
@@ -210,7 +224,7 @@ async def async_import_devices(service_call: ServiceCall) -> None:
     options = dict(entry.options)
     controller_id = options[CONF_CONTROLLER_ID]
 
-    counts = {"lights": 0, "covers": 0, "fans": 0, "switches": 0, "keypads": 0}
+    counts = {"lights": 0, "covers": 0, "cco_covers": 0, "fans": 0, "switches": 0, "keypads": 0}
     area_assignments: dict[str, str] = {}
 
     from .const import CONF_AREA, CONF_LED, CONF_RELEASE_DELAY
@@ -243,6 +257,23 @@ async def async_import_devices(service_call: ServiceCall) -> None:
         covers.append(entry_data)
         counts["covers"] += 1
     options[CONF_COVERS] = covers
+
+    cco_covers: list[dict] = []
+    for cco in service_call.data.get("cco_covers", []):
+        addr = _ensure_brackets(cco["addr"])
+        entry_data = {
+            CONF_ADDR: addr,
+            CONF_NAME: cco["name"],
+            CONF_OPEN_RELAY: cco["open_relay"],
+            CONF_CLOSE_RELAY: cco["close_relay"],
+            CONF_PULSE_WIDTH: cco.get("pulse_width", 2),
+        }
+        if "area" in cco:
+            entry_data[CONF_AREA] = cco["area"]
+            area_assignments[f"{addr}.{cco['open_relay']}"] = cco["area"]
+        cco_covers.append(entry_data)
+        counts["cco_covers"] += 1
+    options[CONF_CCO_COVERS] = cco_covers
 
     fans: list[dict] = []
     for fan in service_call.data.get("fans", []):
@@ -373,7 +404,7 @@ async def async_debug_status(service_call: ServiceCall) -> None:
 
             # Fix addresses missing brackets
             addr_fixed = 0
-            for key in (CONF_DIMMERS, CONF_COVERS, CONF_FANS, CONF_SWITCHES, CONF_KEYPADS):
+            for key in (CONF_DIMMERS, CONF_COVERS, CONF_CCO_COVERS, CONF_FANS, CONF_SWITCHES, CONF_KEYPADS):
                 items = options.get(key, [])
                 new_items = []
                 for item in items:

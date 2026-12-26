@@ -45,6 +45,7 @@ from . import HomeworksConfigEntry
 from .const import (
     CONF_ADDR,
     CONF_BUTTONS,
+    CONF_CCO_COVERS,
     CONF_CONTROLLER_ID,
     CONF_COVERS,
     CONF_DIMMERS,
@@ -192,7 +193,7 @@ def _validate_address(handler: SchemaCommonFlowHandler, addr: str) -> None:
     except probatio.Invalid as err:
         raise SchemaFlowError("invalid_addr") from err
 
-    for _key in (CONF_COVERS, CONF_DIMMERS, CONF_FANS, CONF_KEYPADS, CONF_SWITCHES):
+    for _key in (CONF_COVERS, CONF_CCO_COVERS, CONF_DIMMERS, CONF_FANS, CONF_KEYPADS, CONF_SWITCHES):
         items: list[dict[str, Any]] = handler.options.get(_key, [])
 
         for item in items:
@@ -808,6 +809,7 @@ class HomeworksConfigFlowHandler(ConfigFlow, domain=DOMAIN):
                 password = user_input.pop(CONF_PASSWORD, None)
                 username = user_input.pop(CONF_USERNAME, None)
                 user_input |= {
+                    CONF_CCO_COVERS: [],
                     CONF_COVERS: [],
                     CONF_DIMMERS: [],
                     CONF_FANS: [],

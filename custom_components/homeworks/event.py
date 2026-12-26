@@ -96,6 +96,8 @@ class HomeworksButtonEvent(EventEntity):
             identifiers={(DOMAIN, f"{controller_id}.{addr}")},
             name=keypad_name,
             suggested_area=area,
+            manufacturer="Lutron",
+            model="Keypad",
         )
         self._attr_extra_state_attributes = {"homeworks_address": self._addr}
 

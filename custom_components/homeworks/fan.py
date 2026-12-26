@@ -74,6 +74,8 @@ class HomeworksFan(HomeworksEntity, FanEntity):
             identifiers={(DOMAIN, f"{controller_id}.{addr}")},
             name=name,
             suggested_area=area,
+            manufacturer="Lutron",
+            model="Fan",
         )
         self._rate = rate
         self._level = 0

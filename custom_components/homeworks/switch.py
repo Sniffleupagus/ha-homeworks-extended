@@ -59,7 +59,10 @@ class HomeworksSwitch(HomeworksEntity, SwitchEntity):
         """Create device with Addr, name, and relay number."""
         super().__init__(controller, controller_id, addr, relay, None)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{controller_id}.{addr}")}, name=name
+            identifiers={(DOMAIN, f"{controller_id}.{addr}")},
+            name=name,
+            manufacturer="Lutron",
+            model="CCO Relay",
         )
         self._relay = relay
         self._is_on = False

@@ -62,6 +62,8 @@ class HomeworksLight(HomeworksEntity, LightEntity):
             identifiers={(DOMAIN, f"{controller_id}.{addr}")},
             name=name,
             suggested_area=area,
+            manufacturer="Lutron",
+            model="Dimmer",
         )
         self._rate = rate
         self._level = 0

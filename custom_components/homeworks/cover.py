@@ -17,7 +17,16 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import HomeworksConfigEntry
-from .const import CONF_ADDR, CONF_CONTROLLER_ID, CONF_COVERS, DOMAIN
+from .const import (
+    CONF_ADDR,
+    CONF_CCO_COVERS,
+    CONF_CLOSE_RELAY,
+    CONF_CONTROLLER_ID,
+    CONF_COVERS,
+    CONF_OPEN_RELAY,
+    CONF_PULSE_WIDTH,
+    DOMAIN,
+)
 from .entity import HomeworksEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -49,6 +58,17 @@ async def async_setup_entry(
             cover_cfg[CONF_NAME],
         )
         entities.append(entity)
+    for cco_cfg in entry.options.get(CONF_CCO_COVERS, []):
+        entity = HomeworksCCOCover(
+            controller,
+            controller_id,
+            cco_cfg[CONF_ADDR],
+            cco_cfg[CONF_NAME],
+            cco_cfg[CONF_OPEN_RELAY],
+            cco_cfg[CONF_CLOSE_RELAY],
+            cco_cfg[CONF_PULSE_WIDTH],
+        )
+        entities.append(entity)
     async_add_entities(entities, True)
 
 
@@ -72,7 +92,10 @@ class HomeworksCover(HomeworksEntity, CoverEntity):
         """Create device with Addr and name."""
         super().__init__(controller, controller_id, addr, 0, None)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{controller_id}.{addr}")}, name=name
+            identifiers={(DOMAIN, f"{controller_id}.{addr}")},
+            name=name,
+            manufacturer="Lutron",
+            model="Sivoia Shade",
         )
         self._position: int | None = None
         self._is_moving = False
@@ -141,3 +164,54 @@ class HomeworksCover(HomeworksEntity, CoverEntity):
                 self._position = _SCENE_TO_POSITION[scene_cmd]
 
             self.async_write_ha_state()
+
+
+class HomeworksCCOCover(HomeworksEntity, CoverEntity):
+    """Homeworks CCO relay cover (Velux skylight / motorized shade via CCOPULSE)."""
+
+    _attr_device_class = CoverDeviceClass.SHADE
+    _attr_supported_features = CoverEntityFeature.OPEN | CoverEntityFeature.CLOSE
+    _attr_assumed_state = True
+
+    def __init__(
+        self,
+        controller: Homeworks,
+        controller_id: str,
+        addr: str,
+        name: str,
+        open_relay: int,
+        close_relay: int,
+        pulse_width: int,
+    ) -> None:
+        """Create CCO cover with address, relay numbers, and pulse width."""
+        super().__init__(controller, controller_id, addr, open_relay, None)
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, f"{controller_id}.{addr}.{open_relay}")},
+            name=name,
+            manufacturer="Lutron",
+            model="CCO Cover",
+        )
+        self._open_relay = open_relay
+        self._close_relay = close_relay
+        self._pulse_width = pulse_width
+        self._is_closed: bool | None = None
+
+    @override
+    def open_cover(self, **kwargs: Any) -> None:
+        """Open the cover by pulsing the open relay."""
+        self._controller.cco_pulse(self._addr, self._open_relay, self._pulse_width)
+        self._is_closed = False
+        self.schedule_update_ha_state()
+
+    @override
+    def close_cover(self, **kwargs: Any) -> None:
+        """Close the cover by pulsing the close relay."""
+        self._controller.cco_pulse(self._addr, self._close_relay, self._pulse_width)
+        self._is_closed = True
+        self.schedule_update_ha_state()
+
+    @property
+    @override
+    def is_closed(self) -> bool | None:
+        """Return if the cover is closed."""
+        return self._is_closed
